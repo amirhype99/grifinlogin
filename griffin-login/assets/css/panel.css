@@ -1,0 +1,1411 @@
+/**
+ * Griffin Login — لایهٔ تم پنل کنترل
+ * رنگ‌ها از فایل طراحی: زمینهٔ #414478 و اکسنت #69E0CD.
+ * همهٔ سطوح تخت هستند — هیچ گرادیان، راه‌راه یا نوار موازی در طراحی نیست.
+ */
+
+.griffin-admin.griffin-panel {
+    --p-bg: #414478;
+    --p-side: #3b3f68;
+    --p-accent: #69e0cd;
+    --p-ink: #10322d;
+    --p-text: #ffffff;
+    --p-muted: rgba(232, 235, 255, 0.62);
+    --p-line: rgba(255, 255, 255, 0.14);
+    --p-card: rgba(255, 255, 255, 0.06);
+    --p-card-solid: #4a4e85;
+    --p-field: #ffffff;
+    --p-field-ink: #2b2e55;
+
+    background: var(--p-bg) !important;
+    color: var(--p-text);
+    margin: 0 0 0 -20px;
+    padding: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 288px;
+    grid-template-areas: "main side";
+    gap: 0;
+    border-radius: 0;
+    background-image: none !important;
+}
+
+.griffin-panel *,
+.griffin-panel *::before,
+.griffin-panel *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- سایدبار ---------- */
+
+.griffin-panel .griffin-side {
+    grid-area: side;
+    grid-column: auto;
+    background: var(--p-side) !important;
+    background-image: none !important;
+    color: var(--p-text);
+    padding: 22px 16px 16px;
+    position: sticky;
+    top: 32px;
+    height: calc(100vh - 32px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.griffin-panel .griffin-side::-webkit-scrollbar {
+    width: 6px;
+}
+
+.griffin-panel .griffin-side::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 99px;
+}
+
+/* ---------- برند: نشان گریفین + نستعلیق ---------- */
+
+.griffin-panel .griffin-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 4px 18px;
+    border-bottom: 1px solid var(--p-line);
+    margin-bottom: 14px;
+}
+
+.griffin-panel .griffin-brand-mark {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 2px;
+}
+
+.griffin-panel .griffin-brand-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.griffin-panel .griffin-brand-name {
+    font-family: "IranNastaliq", "Noto Nastaliq Urdu", "Vazirmatn", serif;
+    font-size: 30px;
+    line-height: 2.1;
+    font-weight: 400;
+    color: #f3d79b;
+    letter-spacing: 0;
+    padding: 0;
+    margin: -6px 0 0;
+    direction: rtl;
+    text-align: center;
+}
+
+.griffin-panel .griffin-brand-ver {
+    font-size: 10.5px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--p-line);
+    color: var(--p-muted);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-family: Tahoma, sans-serif;
+    direction: ltr;
+}
+
+/* ---------- ناوبری ---------- */
+
+.griffin-panel .griffin-nav {
+    display: block;
+}
+
+.griffin-panel .griffin-nav-group {
+    margin-bottom: 14px;
+}
+
+.griffin-panel .griffin-nav-title {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    color: var(--p-muted);
+    padding: 6px 12px 8px;
+    font-weight: 700;
+}
+
+.griffin-panel .griffin-nav-title:empty {
+    display: none;
+}
+
+.griffin-panel .griffin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    background: transparent;
+    box-shadow: none;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.griffin-panel .griffin-nav-item svg {
+    flex: 0 0 auto;
+    opacity: 0.9;
+}
+
+.griffin-panel .griffin-nav-item:hover,
+.griffin-panel .griffin-nav-item:focus {
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    box-shadow: none;
+    outline: none;
+}
+
+.griffin-panel .griffin-nav-item.is-active {
+    background: var(--p-accent) !important;
+    color: var(--p-ink) !important;
+    box-shadow: none;
+}
+
+.griffin-panel .griffin-nav-item.is-active svg {
+    opacity: 1;
+}
+
+.griffin-panel .griffin-side-foot {
+    margin-top: auto;
+    padding: 12px;
+    font-size: 10.5px;
+    color: var(--p-muted);
+    border-top: 1px solid var(--p-line);
+}
+
+/* ---------- ستون اصلی ---------- */
+
+.griffin-panel .griffin-main {
+    grid-area: main;
+    grid-column: auto;
+    padding: 0 26px 48px;
+    min-width: 0;
+    min-height: 520px;
+    background: transparent;
+}
+
+.griffin-panel .griffin-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 0 20px;
+    margin: 0 0 18px;
+    border: 0;
+    border-bottom: 1px solid var(--p-line);
+    border-radius: 0;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none;
+}
+
+.griffin-panel .griffin-hero h1 {
+    margin: 4px 0 6px;
+    font-size: 24px;
+    line-height: 1.5;
+    color: #fff;
+    font-weight: 700;
+}
+
+.griffin-panel .griffin-hero p {
+    margin: 0;
+    color: var(--p-muted);
+    font-size: 12.5px;
+    line-height: 1.9;
+    max-width: 70ch;
+}
+
+.griffin-panel .griffin-kicker {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    color: var(--p-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.griffin-panel .griffin-mark {
+    display: none;
+}
+
+/* ---------- کارت‌ها و بخش‌ها ---------- */
+
+.griffin-panel .griffin-card {
+    background: var(--p-card);
+    border: 1px solid var(--p-line);
+    border-radius: 18px;
+    padding: 6px 22px 18px;
+    margin: 0 0 20px;
+    box-shadow: none;
+    color: var(--p-text);
+}
+
+.griffin-panel .griffin-card > h2 {
+    color: #fff;
+}
+
+.griffin-panel .griffin-section-title {
+    display: block;
+    margin: 22px 0 6px;
+    padding: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid var(--p-line);
+    letter-spacing: 0;
+}
+
+.griffin-panel .griffin-hint,
+.griffin-panel .description {
+    color: var(--p-muted) !important;
+    font-size: 11.5px;
+    line-height: 1.9;
+    margin: 6px 0 12px;
+}
+
+.griffin-panel .description code {
+    background: rgba(0, 0, 0, 0.22);
+    color: #cfe9ff;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 11px;
+}
+
+/* ---------- جدول تنظیمات ---------- */
+
+.griffin-panel .form-table {
+    margin: 0;
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.griffin-panel .form-table > tbody > tr {
+    background: transparent !important;
+}
+
+.griffin-panel .form-table th,
+.griffin-panel .form-table td {
+    background: transparent !important;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 0;
+    vertical-align: middle;
+    color: var(--p-text);
+    font-weight: 400;
+}
+
+.griffin-panel .form-table tr:last-child th,
+.griffin-panel .form-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.griffin-panel .form-table th {
+    width: 240px;
+    padding-inline-end: 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.griffin-panel .form-table th label {
+    color: inherit;
+    font-weight: 600;
+    font-size: 12.5px;
+}
+
+/* ---------- ورودی‌ها ---------- */
+
+.griffin-panel input[type="text"],
+.griffin-panel input[type="email"],
+.griffin-panel input[type="url"],
+.griffin-panel input[type="number"],
+.griffin-panel input[type="tel"],
+.griffin-panel input[type="password"],
+.griffin-panel input[type="search"],
+.griffin-panel select,
+.griffin-panel textarea {
+    background: var(--p-field) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 10px !important;
+    color: var(--p-field-ink) !important;
+    box-shadow: none !important;
+    padding: 9px 12px;
+    min-height: 38px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    width: 100%;
+    max-width: 420px;
+}
+
+.griffin-panel textarea {
+    min-height: 110px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    max-width: 100%;
+}
+
+.griffin-panel select {
+    padding-inline-end: 30px;
+}
+
+.griffin-panel input:focus,
+.griffin-panel select:focus,
+.griffin-panel textarea:focus {
+    border-color: var(--p-accent) !important;
+    box-shadow: 0 0 0 3px rgba(105, 224, 205, 0.24) !important;
+    outline: none;
+}
+
+.griffin-panel input::placeholder,
+.griffin-panel textarea::placeholder {
+    color: #6b7293;
+}
+
+.griffin-panel code.griffin-copy {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.26);
+    border: 1px dashed rgba(255, 255, 255, 0.24);
+    border-radius: 8px;
+    color: #d7e6ff;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+    direction: ltr;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.griffin-panel code.griffin-copy.is-copied {
+    border-color: var(--p-accent);
+    color: var(--p-accent);
+}
+
+/* ---------- کلید ---------- */
+
+.griffin-panel .griffin-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 46px;
+    height: 26px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    flex: 0 0 auto;
+    vertical-align: middle;
+    transition: background 0.18s ease;
+}
+
+.griffin-panel .griffin-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.griffin-panel .griffin-switch span {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: margin-inline-start 0.18s ease;
+}
+
+.griffin-panel .griffin-switch input:checked + span {
+    margin-inline-start: auto;
+    background: var(--p-ink);
+}
+
+.griffin-panel .griffin-switch:has(input:checked) {
+    background: var(--p-accent);
+}
+
+.griffin-panel .griffin-switch:focus-within {
+    box-shadow: 0 0 0 3px rgba(105, 224, 205, 0.3);
+}
+
+/* ---------- دکمه‌ها ---------- */
+
+.griffin-panel .button,
+.griffin-panel .button-secondary,
+.griffin-panel .button-primary,
+.griffin-panel .button-hero {
+    background: var(--p-accent) !important;
+    border: 0 !important;
+    color: var(--p-ink) !important;
+    border-radius: 999px !important;
+    padding: 11px 26px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    height: auto !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.griffin-panel .button:hover,
+.griffin-panel .button-primary:hover {
+    filter: brightness(0.94);
+    transform: translateY(-1px);
+    box-shadow: none !important;
+}
+
+.griffin-panel .griffin-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 0 4px;
+    border-top: 1px solid var(--p-line);
+    margin-top: 12px;
+}
+
+/* ---------- سازندهٔ فیلدها ---------- */
+
+.griffin-panel .griffin-builder {
+    margin: 4px 0 8px;
+}
+
+.griffin-panel .griffin-builder-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.griffin-panel .griffin-btab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+}
+
+.griffin-panel .griffin-btab.is-active {
+    background: var(--p-accent);
+    color: var(--p-ink);
+}
+
+.griffin-panel .griffin-bpane {
+    display: none;
+}
+
+.griffin-panel .griffin-bpane.is-active {
+    display: block;
+}
+
+.griffin-panel .griffin-blist {
+    display: block;
+    border: 1px solid var(--p-line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.griffin-panel .griffin-brow {
+    display: grid;
+    grid-template-columns: 34px minmax(90px, 1fr) minmax(120px, 1.2fr) 96px 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: default;
+    transition: background 0.14s ease;
+}
+
+.griffin-panel .griffin-brow:last-child {
+    border-bottom: 0;
+}
+
+.griffin-panel .griffin-brow:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.griffin-panel .griffin-brow.is-dragging {
+    opacity: 0.45;
+    background: rgba(105, 224, 205, 0.12);
+}
+
+.griffin-panel .griffin-brow.is-dropbefore {
+    box-shadow: inset 0 2px 0 var(--p-accent);
+}
+
+.griffin-panel .griffin-brow.is-dropafter {
+    box-shadow: inset 0 -2px 0 var(--p-accent);
+}
+
+.griffin-panel .griffin-bgrip {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: grab;
+    font-size: 15px;
+    line-height: 1;
+    user-select: none;
+    letter-spacing: 0;
+}
+
+.griffin-panel .griffin-bgrip:active {
+    cursor: grabbing;
+}
+
+.griffin-panel .griffin-bgrip:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.griffin-panel input[type="text"].griffin-blabel,
+.griffin-panel input[type="text"].griffin-bph {
+    max-width: none;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.griffin-panel .griffin-brow select {
+    max-width: none;
+    min-height: 34px;
+    padding: 6px 26px 6px 8px;
+    font-size: 11.5px;
+}
+
+.griffin-panel .griffin-bchk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--p-muted);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.griffin-panel .griffin-bchk input[type="checkbox"] {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.griffin-panel .griffin-bchk input[type="checkbox"]:checked {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+}
+
+.griffin-panel .griffin-bchk input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 5px;
+    top: 1.5px;
+    width: 5px;
+    height: 9px;
+    border: solid var(--p-ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.griffin-panel .griffin-bchk:has(input:checked) {
+    color: var(--p-accent);
+}
+
+.griffin-panel .griffin-bstat {
+    font-size: 10.5px;
+    color: var(--p-muted);
+    white-space: nowrap;
+}
+
+.griffin-panel .griffin-bdel {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.griffin-panel .griffin-bdel:hover {
+    background: rgba(255, 106, 106, 0.2);
+    color: #ff8f8f;
+}
+
+.griffin-panel .griffin-bkey {
+    display: none;
+}
+
+.griffin-panel .griffin-bmove {
+    display: none;
+}
+
+.griffin-panel .griffin-bopts {
+    grid-column: 1 / -1;
+}
+
+/* ردیف افزودن فیلد */
+
+.griffin-panel .griffin-badd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.griffin-panel .griffin-badd select {
+    max-width: 200px;
+    min-height: 36px;
+    flex: 1 1 150px;
+}
+
+.griffin-panel .griffin-badd .button,
+.griffin-panel .griffin-badd button {
+    padding: 8px 18px !important;
+    min-height: 36px;
+    flex: 0 0 auto;
+}
+
+.griffin-panel .griffin-bplus {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 auto;
+}
+
+.griffin-panel .griffin-bpreview {
+    margin-top: 6px;
+    border: 1px solid var(--p-line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.16);
+}
+
+.griffin-panel .griffin-bpreview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    font-size: 11.5px;
+    color: var(--p-muted);
+    border-bottom: 1px solid var(--p-line);
+}
+
+.griffin-panel .griffin-bpreview-bar a {
+    color: var(--p-accent);
+    text-decoration: none;
+}
+
+.griffin-panel .griffin-bpreview-frame {
+    display: block;
+    width: 100%;
+    height: 460px;
+    border: 0;
+    background: #fff;
+}
+
+/* ---------- شبکهٔ شبکه‌های اجتماعی ---------- */
+
+.griffin-panel .griffin-socialgrid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding: 16px;
+    margin: 4px 0 20px;
+    background: #262949;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    overflow: visible;
+}
+
+.griffin-panel .griffin-sic {
+    --b: #ffffff;
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 14px 0;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1.2),
+        box-shadow 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.griffin-panel .griffin-sic svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    display: block;
+    pointer-events: none;
+}
+
+.griffin-panel .griffin-sic:hover,
+.griffin-panel .griffin-sic:focus-visible {
+    transform: scale(1.14);
+    color: var(--b);
+    border-color: var(--b);
+    box-shadow: 0 0 0 1.5px var(--b), 0 12px 26px -10px var(--b);
+    outline: none;
+    z-index: 2;
+}
+
+.griffin-panel .griffin-sic.is-on {
+    color: var(--b);
+    border-color: var(--b);
+    box-shadow: 0 0 0 1.5px var(--b);
+}
+
+.griffin-panel .griffin-sic.is-on::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    inset-inline-end: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--b);
+}
+
+.griffin-panel .griffin-spane {
+    display: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--p-line);
+    border-radius: 18px;
+    padding: 4px 22px 18px;
+    margin-bottom: 18px;
+}
+
+.griffin-panel .griffin-spane.is-on {
+    display: block;
+}
+
+.griffin-panel .griffin-spane-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0 12px;
+    border-bottom: 1px solid var(--p-line);
+    margin-bottom: 4px;
+}
+
+.griffin-panel .griffin-spane-head span.griffin-sdot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--b, #fff);
+    box-shadow: 0 0 10px -1px var(--b, #fff);
+    flex: 0 0 auto;
+}
+
+.griffin-panel .griffin-spane-head strong {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.griffin-panel .griffin-spane-head em {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--p-muted);
+    margin-inline-start: auto;
+}
+
+/* ---------- حالت موبایل ---------- */
+
+.griffin-panel .griffin-burger {
+    background: var(--p-side) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 12px;
+}
+
+.griffin-panel .griffin-scrim {
+    background: rgba(12, 14, 30, 0.6);
+}
+
+@media (max-width: 960px) {
+    .griffin-admin.griffin-panel {
+        grid-template-columns: 1fr;
+        grid-template-areas: "main";
+    }
+
+    .griffin-panel .griffin-main {
+        padding: 0 16px 40px;
+    }
+
+    .griffin-panel .griffin-brow {
+        grid-template-columns: 30px 1fr 40px;
+        grid-template-areas:
+            "grip label del"
+            "req  req   req"
+            "ph   ph    ph";
+        row-gap: 8px;
+    }
+
+    .griffin-panel .griffin-bgrip { grid-area: grip; }
+    .griffin-panel .griffin-blabel { grid-area: label; }
+    .griffin-panel .griffin-bph { grid-area: ph; }
+    .griffin-panel .griffin-bchk { grid-area: req; }
+    .griffin-panel .griffin-bdel { grid-area: del; }
+    .griffin-panel .griffin-brow select { display: none; }
+
+    .griffin-panel .griffin-socialgrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .griffin-panel .form-table th {
+        width: auto;
+        display: block;
+        padding-bottom: 4px;
+    }
+
+    .griffin-panel .form-table td {
+        display: block;
+        padding-top: 0;
+    }
+}
+/* ---------- رادیوهای انتخاب روش ---------- */
+
+.griffin-panel .griffin-radios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 18px;
+}
+
+.griffin-panel .griffin-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border: 1px solid var(--p-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.griffin-panel .griffin-radio input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.griffin-panel .griffin-radio-dot {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    flex: 0 0 auto;
+    position: relative;
+    transition: border-color 0.16s ease;
+}
+
+.griffin-panel .griffin-radio-dot::after {
+    content: "";
+    position: absolute;
+    inset: 3.5px;
+    border-radius: 50%;
+    background: var(--p-ink);
+    transform: scale(0);
+    transition: transform 0.16s ease;
+}
+
+.griffin-panel .griffin-radio:hover {
+    border-color: rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.griffin-panel .griffin-radio:has(input:checked) {
+    border-color: var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-ink);
+}
+
+.griffin-panel .griffin-radio:has(input:checked) .griffin-radio-dot {
+    border-color: var(--p-ink);
+}
+
+.griffin-panel .griffin-radio:has(input:checked) .griffin-radio-dot::after {
+    transform: scale(1);
+}
+
+.griffin-panel .griffin-radio:has(input:focus-visible) {
+    box-shadow: 0 0 0 3px rgba(105, 224, 205, 0.3);
+}
+
+/* کلیدهای پنهان که رادیوها آن‌ها را می‌گردانند */
+.griffin-panel .griffin-flag {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.griffin-panel .griffin-share-note {
+    font-size: 11px;
+    color: var(--p-muted);
+    margin: -8px 0 14px;
+}
+
+/* بخش اضافی فیلدهای دلخواه */
+.griffin-panel .griffin-bextra {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-top: 4px;
+}
+
+.griffin-panel .griffin-bextra select {
+    max-width: 150px;
+    min-height: 32px;
+    font-size: 11.5px;
+}
+
+.griffin-panel .griffin-bextra .griffin-bopts {
+    max-width: none;
+    min-height: 32px;
+    font-size: 11.5px;
+}
+
+.griffin-panel .griffin-badd-ghost {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: transparent;
+    margin-bottom: 4px;
+}
+
+.griffin-panel .griffin-badd-ghost .griffin-hint {
+    margin: 0;
+}
+
+.griffin-panel .button.button-secondary {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.griffin-panel .button.button-secondary:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* نشان انتخاب‌شدهٔ سرویس */
+.griffin-panel .griffin-sic.is-sel {
+    color: var(--b);
+    border-color: var(--b);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px var(--b), 0 14px 28px -12px var(--b);
+}
+
+.griffin-panel .griffin-steps {
+    margin: 8px 0 4px;
+    padding-inline-start: 20px;
+    color: var(--p-muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.griffin-panel .griffin-steps a {
+    color: var(--p-accent);
+}
+/* فرم صفحه‌ای بدون جدول بیرونی */
+.griffin-panel .griffin-pageform {
+    display: block;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+}
+
+.griffin-panel .griffin-pageform > .griffin-card {
+    margin-bottom: 18px;
+}
+
+.griffin-panel .griffin-pageform select,
+.griffin-panel .griffin-pageform input[type="text"],
+.griffin-panel .griffin-pageform input[type="password"],
+.griffin-panel .griffin-pageform input[type="email"],
+.griffin-panel .griffin-pageform input[type="url"],
+.griffin-panel .griffin-pageform input[type="number"],
+.griffin-panel .griffin-pageform input[type="tel"],
+.griffin-panel .griffin-pageform textarea {
+    background: #ffffff !important;
+    color: #2b2e55 !important;
+}
+
+.griffin-panel .griffin-pageform input::placeholder,
+.griffin-panel .griffin-pageform textarea::placeholder {
+    color: #6b7293 !important;
+    opacity: 1;
+}
+/* ---------- کشوی سایدبار در موبایل ---------- */
+
+@media (max-width: 960px) {
+    .griffin-panel .griffin-burger {
+        display: flex;
+        position: fixed;
+        top: 46px;
+        inset-inline-end: 12px;
+        inset-inline-start: auto;
+        z-index: 99996;
+        width: 42px;
+        height: 42px;
+        padding: 11px 10px;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: stretch;
+        cursor: pointer;
+    }
+
+    .griffin-panel .griffin-burger span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        border-radius: 2px;
+        background: #ffffff;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .griffin-panel.is-open .griffin-burger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .griffin-panel.is-open .griffin-burger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .griffin-panel.is-open .griffin-burger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .griffin-panel .griffin-side {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        inset-inline-end: 0;
+        inset-inline-start: auto;
+        width: 288px;
+        max-width: 84vw;
+        height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        transform: translateX(105%);
+        transition: transform 0.26s cubic-bezier(0.3, 0.8, 0.3, 1);
+        z-index: 99997;
+        box-shadow: -18px 0 40px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    .griffin-panel.is-open .griffin-side {
+        transform: translateX(0);
+    }
+
+    .griffin-panel .griffin-scrim {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 12, 26, 0.62);
+        z-index: 99994;
+    }
+
+    .griffin-panel.is-open .griffin-scrim {
+        display: block;
+    }
+
+    .griffin-panel .griffin-main {
+        padding: 0 14px 40px;
+    }
+
+    .griffin-panel .griffin-hero {
+        padding-top: 18px;
+        padding-inline-end: 56px;
+    }
+
+    .griffin-panel .griffin-hero h1 {
+        font-size: 19px;
+    }
+
+    .griffin-panel .griffin-radios {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .griffin-panel .griffin-radio {
+        justify-content: flex-start;
+    }
+
+    .griffin-panel .griffin-socialgrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .griffin-panel .griffin-bdel {
+        justify-self: end;
+    }
+
+    .griffin-panel .griffin-bpreview-frame {
+        height: 360px;
+    }
+}
+
+@media (max-width: 560px) {
+    .griffin-panel .griffin-socialgrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .griffin-panel .griffin-brow {
+        grid-template-columns: 28px 1fr 36px;
+    }
+}
+/* ---------- خوانایی متن‌های توضیحی ---------- */
+
+.griffin-panel .griffin-hint,
+.griffin-panel .description,
+.griffin-panel p.description {
+    color: #d6dbf2 !important;
+    font-size: 12px;
+    line-height: 1.95;
+    opacity: 1;
+}
+
+.griffin-panel .griffin-note {
+    color: #cfd6f4;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 11.5px;
+    line-height: 1.9;
+    margin: 8px 0 0;
+}
+
+.griffin-panel .griffin-sub-title {
+    display: block;
+    margin: 18px 0 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ---------- دو ستون روش ورود / ثبت‌نام ---------- */
+
+.griffin-panel .griffin-method-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 14px 0 6px;
+}
+
+.griffin-panel .griffin-method-col {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--p-line);
+    border-radius: 14px;
+    padding: 14px 16px 12px;
+}
+
+.griffin-panel .griffin-method-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--p-accent);
+    margin-bottom: 10px;
+}
+
+.griffin-panel .griffin-method-col .griffin-radios {
+    margin: 0 0 10px;
+    gap: 8px;
+}
+
+.griffin-panel .griffin-method-col .griffin-radio {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+@media (max-width: 960px) {
+    .griffin-panel .griffin-method-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- نمونهٔ رنگ و انتخاب تصویر ---------- */
+
+.griffin-panel .griffin-color-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.griffin-panel .griffin-swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+    display: inline-block;
+    flex: 0 0 auto;
+}
+
+.griffin-panel .griffin-media {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.griffin-panel .griffin-media .griffin-media-url {
+    max-width: 320px;
+    flex: 1 1 220px;
+}
+
+.griffin-panel .griffin-media-prev:empty {
+    display: none;
+}
+
+.griffin-panel .griffin-media-prev img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: block;
+}
+
+/* ---------- نشان برند (PNG) ---------- */
+
+.griffin-panel .griffin-brand-mark img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+}
+/* متن راهنما: زمینهٔ تیره به‌جای نوار روشن قدیمی */
+.griffin-panel .griffin-hint {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-inline-start: 3px solid var(--p-accent) !important;
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+    margin: 8px 0 14px !important;
+}
+/* دکمهٔ ذخیره همیشه در دسترس باشد */
+.griffin-panel .griffin-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: #3b3f68;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, 0.8);
+}
+
+.griffin-panel .griffin-actions .button {
+    margin: 0;
+}
+
+.griffin-panel .griffin-brand-ver {
+    color: rgba(255, 255, 255, 0.86);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+/* کنتراست قطعی برای متن‌های راهنما و توضیح */
+.griffin-panel .griffin-hint {
+    color: #ffffff !important;
+    background: #2f3358 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-inline-start: 3px solid var(--p-accent) !important;
+    font-size: 12px !important;
+    line-height: 1.95 !important;
+}
+
+.griffin-panel .description,
+.griffin-panel p.description,
+.griffin-panel .form-table td .description {
+    color: #e8ebfa !important;
+    font-size: 12px !important;
+    line-height: 1.9 !important;
+}
+
+/* نمونهٔ رنگ: بزرگ‌تر و با حاشیهٔ روشن تا همیشه دیده شود */
+.griffin-panel .griffin-swatch {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    border-radius: 10px !important;
+    border: 2px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(0, 0, 0, 0.2) !important;
+    display: inline-block !important;
+    vertical-align: middle;
+}

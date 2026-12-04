@@ -1,0 +1,3245 @@
+/**
+ * Griffin Login — استایل فرم ورود و ثبت‌نام
+ * ۱۱ قالب: classic, aurora, glass, gradient, minimal, soft, dark, neon, borderless, split, compact
+ */
+
+@property --gl-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.griffin-login-shell {
+    --gl-primary: var(--gl-brand, #3155a6);
+    --gl-primary-rgb: var(--gl-brand-rgb, 49, 85, 166);
+    --gl-on-primary: var(--gl-on-brand, #ffffff);
+    --gl-focus: var(--gl-focus-brand, #6488dc);
+    --gl-focus-rgb: var(--gl-focus-rgb, 100, 136, 220);
+    --gl-text: var(--gl-user-text, #172554);
+    --gl-bg: var(--gl-user-bg, #ffffff);
+    --gl-card: #ffffff;
+    --gl-muted: #64748b;
+    --gl-line: #e3e8f3;
+    --gl-field: #ffffff;
+    --gl-soft: #e9eefb;
+    --gl-shadow: 0 26px 70px rgba(22, 40, 90, 0.14);
+    --gl-radius: 20px;
+
+    direction: rtl;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    color: var(--gl-text);
+    font-family: Vazirmatn, "IRANSans", "Vazir", Tahoma, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+.griffin-login-shell *,
+.griffin-login-shell *::before,
+.griffin-login-shell *::after {
+    box-sizing: border-box;
+}
+
+.griffin-login-shell [hidden] {
+    display: none !important;
+}
+
+.griffin-login-shell svg {
+    display: block;
+}
+
+/* ---------------------------------------------------------------- صفحه مستقل */
+body.griffin-standalone {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 18px;
+    background-color: #f2f5fc;
+    background-image:
+        radial-gradient(1100px 520px at 12% -8%, rgba(80, 116, 220, 0.16), transparent 62%),
+        radial-gradient(900px 480px at 102% 104%, rgba(124, 92, 240, 0.14), transparent 58%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body.griffin-standalone.is-dark {
+    background-color: #070b16;
+    background-image:
+        radial-gradient(1000px 520px at 18% -10%, rgba(86, 108, 240, 0.22), transparent 60%),
+        radial-gradient(900px 520px at 100% 100%, rgba(160, 70, 240, 0.14), transparent 58%);
+}
+
+.griffin-standalone-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.griffin-standalone-bg span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+}
+
+.griffin-standalone-bg span:nth-child(1) {
+    width: 320px;
+    height: 320px;
+    top: -90px;
+    inset-inline-start: -60px;
+    background: rgba(84, 118, 226, 0.35);
+}
+
+.griffin-standalone-bg span:nth-child(2) {
+    width: 260px;
+    height: 260px;
+    bottom: -80px;
+    inset-inline-end: -50px;
+    background: rgba(150, 90, 240, 0.28);
+}
+
+.griffin-standalone-bg span:nth-child(3) {
+    width: 180px;
+    height: 180px;
+    top: 42%;
+    inset-inline-end: 12%;
+    background: rgba(52, 198, 182, 0.18);
+}
+
+.griffin-standalone-main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.griffin-standalone.is-preview {
+    padding: 26px 14px;
+    align-items: center;
+    background-image: none;
+    background-color: #f2f5fc;
+}
+
+.griffin-standalone.is-preview.is-dark {
+    background-color: #070b16;
+}
+
+.griffin-standalone.is-preview.gl-style-aurora {
+    background-color: #0a0a0f;
+}
+
+.griffin-standalone.is-preview.gl-style-glass {
+    background-image: linear-gradient(140deg, #4f6ef7 0%, #7c4dff 42%, #12b8c9 100%);
+}
+
+.griffin-standalone.is-preview .griffin-standalone-bg,
+.griffin-standalone.is-preview .griffin-preview-tag {
+    display: none;
+}
+
+.griffin-preview-tag {
+    position: fixed;
+    top: 10px;
+    inset-inline-start: 10px;
+    z-index: 5;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------- کارت */
+.gl-frame {
+    position: relative;
+    width: 100%;
+}
+
+.griffin-login-card {
+    position: relative;
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-line);
+    border-radius: var(--gl-radius);
+    padding: 30px;
+    box-shadow: var(--gl-shadow);
+    overflow: hidden;
+}
+
+.gl-head {
+    margin-bottom: 18px;
+}
+
+/* کلید تغییر حالت روشن/تیره (ساخته‌شده توسط اسکریپت) */
+.gl-theme-btn {
+    position: absolute;
+    top: 11px;
+    inset-inline-start: 11px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--gl-line);
+    background: var(--gl-soft);
+    color: var(--gl-muted);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.gl-theme-btn:hover {
+    color: var(--gl-primary);
+    border-color: var(--gl-focus);
+}
+
+.gl-theme-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* دستگاه لمسی: جلوگیری از زوم خودکار iOS */
+.griffin-login-shell.gl-touch .gl-field input {
+    font-size: 16px;
+}
+
+.griffin-login-shell.gl-touch .gl-submit,
+.griffin-login-shell.gl-touch .gl-social {
+    padding-block: 13px;
+}
+
+/* برند */
+.gl-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.gl-brand-wrap {
+    margin-bottom: 18px;
+}
+
+.gl-brand-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.gl-brand-text small {
+    display: block;
+    font-size: 11px;
+    color: var(--gl-muted);
+    line-height: 1.5;
+}
+
+.gl-brand-text small:empty {
+    display: none;
+}
+
+.gl-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--gl-on-primary);
+    background: linear-gradient(145deg, var(--gl-primary), rgba(var(--gl-primary-rgb), 0.72));
+    box-shadow: 0 8px 20px rgba(var(--gl-primary-rgb), 0.32);
+    flex: 0 0 auto;
+}
+
+.gl-brand-wrap img,
+.gl-brand .custom-logo,
+.gl-site-logo {
+    max-height: 44px;
+    width: auto;
+    border-radius: 10px;
+}
+
+.gl-brand-logo_only,
+.gl-brand-text_only {
+    justify-content: center;
+}
+
+/* عنوان */
+.gl-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: var(--gl-text);
+}
+
+.gl-sub {
+    margin: 0 0 20px;
+    font-size: 12.5px;
+    color: var(--gl-muted);
+    line-height: 1.8;
+}
+
+/* تب‌ها */
+.gl-tabs {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin: 0 0 20px;
+    background: var(--gl-soft);
+    border-radius: calc(var(--gl-radius) * 0.6);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.gl-tab {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 9px 8px;
+    border-radius: calc(var(--gl-radius) * 0.45);
+    color: var(--gl-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gl-tab.is-active {
+    background: var(--gl-card);
+    color: var(--gl-text);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.gl-tab-pill {
+    display: none;
+}
+
+/* ورود اجتماعی */
+.gl-socials {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+}
+
+.gl-socials.gl-count-2,
+.gl-socials.gl-count-3,
+.gl-socials.gl-count-4 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.gl-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 12px;
+    border: 1px solid var(--gl-line);
+    border-radius: calc(var(--gl-radius) * 0.5);
+    background: var(--gl-field);
+    color: var(--gl-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gl-social:hover,
+.gl-social:focus-visible {
+    border-color: var(--gl-focus);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
+    color: var(--gl-text);
+    text-decoration: none;
+}
+
+.gl-si {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+}
+
+.gl-si svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gl-github .gl-si,
+.gl-apple .gl-si {
+    color: var(--gl-text);
+}
+
+/* جداکننده */
+.gl-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    color: var(--gl-muted);
+    font-size: 11.5px;
+}
+
+.gl-or::before,
+.gl-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--gl-line);
+}
+
+/* روش ورود */
+.gl-methods {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 14px;
+    padding: 3px;
+    background: var(--gl-soft);
+    border-radius: 10px;
+}
+
+.gl-method {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 7px;
+    border-radius: 8px;
+    color: var(--gl-muted);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gl-method.is-active {
+    background: var(--gl-card);
+    color: var(--gl-text);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+}
+
+/* فرم و فیلدها */
+.gl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 0;
+}
+
+.gl-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gl-field {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 8px 13px;
+    background: var(--gl-field);
+    border: 1px solid var(--gl-line);
+    border-radius: calc(var(--gl-radius) * 0.5);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    cursor: text;
+}
+
+.gl-field:focus-within {
+    border-color: var(--gl-focus);
+    box-shadow: 0 0 0 3px rgba(var(--gl-focus-rgb), 0.16);
+}
+
+.gl-field-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gl-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--gl-muted);
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gl-field input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--gl-text);
+    font: inherit;
+    font-size: 13.5px;
+    padding: 1px 0;
+    outline: none;
+    min-width: 0;
+}
+
+.gl-field input::placeholder {
+    color: var(--gl-muted);
+    opacity: 0.72;
+}
+
+.gl-field input:-webkit-autofill {
+    -webkit-text-fill-color: var(--gl-text);
+    -webkit-box-shadow: 0 0 0 40px var(--gl-field) inset;
+    transition: background-color 9999s ease-out;
+}
+
+.gl-ico {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 22px;
+    margin-inline-end: 10px;
+    color: var(--gl-muted);
+    flex: 0 0 auto;
+}
+
+.gl-ico svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gl-style-minimal .gl-ico {
+    display: none;
+}
+
+.gl-style-compact .gl-ico {
+    width: 19px;
+    height: 19px;
+    margin-inline-end: 7px;
+}
+
+.gl-style-compact .gl-ico svg {
+    width: 14px;
+    height: 14px;
+}
+
+.gl-eye {
+    border: 0;
+    background: transparent;
+    color: var(--gl-muted);
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 6px;
+    flex: 0 0 auto;
+}
+
+.gl-eye svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gl-eye:hover {
+    color: var(--gl-primary);
+}
+
+.gl-field-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.gl-field-btn:focus-within {
+    box-shadow: none;
+}
+
+.gl-send {
+    width: 100%;
+    border: 1px solid var(--gl-line);
+    background: var(--gl-soft);
+    color: var(--gl-primary);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: calc(var(--gl-radius) * 0.4);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.gl-send:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+/* ردیف یادآوری */
+.gl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 4px;
+    font-size: 11.5px;
+}
+
+.gl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gl-muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    line-height: 1.7;
+}
+
+.gl-check input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--gl-primary);
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.gl-check-wide {
+    align-items: flex-start;
+    margin: 2px 0;
+}
+
+.gl-check-wide input {
+    margin-top: 4px;
+}
+
+.gl-check a {
+    color: var(--gl-primary);
+}
+
+.gl-link,
+.gl-link-strong {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--gl-primary);
+    font: inherit;
+    font-size: 11.5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.gl-link-strong {
+    font-weight: 700;
+}
+
+.gl-link:hover,
+.gl-link-strong:hover {
+    text-decoration: underline;
+}
+
+/* دکمه اصلی */
+.gl-submit {
+    width: 100%;
+    border: 0;
+    border-radius: calc(var(--gl-radius) * 0.5);
+    padding: 13px 16px;
+    margin-top: 4px;
+    background: linear-gradient(135deg, var(--gl-primary), rgba(var(--gl-primary-rgb), 0.76));
+    color: var(--gl-on-primary);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(var(--gl-primary-rgb), 0.26);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.gl-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(var(--gl-primary-rgb), 0.34);
+}
+
+.gl-submit:active {
+    transform: translateY(0);
+}
+
+.gl-submit svg {
+    width: 17px;
+    height: 17px;
+}
+
+.gl-submit.is-loading {
+    opacity: 0.72;
+    pointer-events: none;
+}
+
+/* متن‌های کمکی */
+.gl-alt {
+    margin: 15px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--gl-muted);
+}
+
+.gl-view-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.gl-view-text {
+    margin: 0 0 16px;
+    font-size: 11.5px;
+    color: var(--gl-muted);
+    line-height: 1.9;
+}
+
+.gl-status {
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #0f9b6c;
+    display: none;
+}
+
+.gl-status:not(:empty) {
+    display: block;
+}
+
+.gl-status.is-error {
+    color: #e11d48;
+}
+
+.gl-status.is-success {
+    color: #0f9b6c;
+}
+
+.gl-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gl-line);
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--gl-muted);
+}
+
+/* ---------------------------------------------------------------- قالب: آرورا */
+.griffin-login-shell.gl-style-aurora {
+    --gl-bg: #121219;
+    --gl-card: #2a2a35;
+    --gl-text: #f5f5f8;
+    --gl-muted: #8c8c99;
+    --gl-line: #35353f;
+    --gl-field: transparent;
+    --gl-soft: #1c1c25;
+    --gl-radius: 18px;
+    --gl-shadow: 0 34px 80px rgba(0, 0, 0, 0.6);
+    max-width: 420px;
+}
+
+body.griffin-standalone.gl-style-aurora {
+    background-color: #0a0a0f;
+    background-image:
+        radial-gradient(620px 380px at 50% -10%, rgba(124, 58, 237, 0.28), transparent 68%),
+        radial-gradient(520px 320px at 100% 110%, rgba(37, 99, 235, 0.18), transparent 65%);
+}
+
+.gl-style-aurora .griffin-login-card {
+    padding: 32px 28px;
+    border-color: #23232c;
+    border-radius: 18px;
+}
+
+.gl-style-aurora .gl-brand-wrap {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.gl-style-aurora .gl-brand {
+    justify-content: center;
+}
+
+.gl-style-aurora .gl-title {
+    font-size: 27px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+}
+
+.gl-style-aurora .gl-sub {
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 12px;
+}
+
+.gl-style-aurora .gl-tabs {
+    background: #1b1b23;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.gl-style-aurora .gl-tab {
+    border-radius: 9px;
+    font-size: 12.5px;
+    padding: 8px;
+}
+
+.gl-style-aurora .gl-tab.is-active {
+    background: #2f2f3a;
+    box-shadow: none;
+    color: #fff;
+}
+
+.gl-style-aurora .gl-socials {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.gl-style-aurora .gl-social {
+    background: #1b1b23;
+    border-color: #2c2c37;
+    border-radius: 999px;
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.gl-style-aurora .gl-social:hover {
+    background: #22222c;
+    border-color: #4a4a58;
+}
+
+.gl-style-aurora .gl-or {
+    font-size: 11px;
+    margin: 18px 0 16px;
+}
+
+.gl-style-aurora .gl-field {
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: transparent;
+    border-color: #3a3a45;
+}
+
+.gl-style-aurora .gl-ico {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 24px;
+    margin-inline-end: 10px;
+    border-inline-end: 1px solid #3a3a45;
+    flex: 0 0 auto;
+}
+
+.gl-style-aurora .gl-ico svg {
+    width: 16px;
+    height: 16px;
+}
+
+.gl-style-aurora .gl-label {
+    font-size: 10px;
+    color: #8c8c99;
+}
+
+.gl-style-aurora .gl-field input {
+    font-size: 13px;
+}
+
+.gl-style-aurora .gl-field:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+.gl-style-aurora .gl-submit {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    border-radius: 11px;
+    padding: 14px;
+    font-size: 13.5px;
+    box-shadow: 0 14px 32px rgba(124, 58, 237, 0.34);
+}
+
+.gl-style-aurora .gl-submit svg {
+    display: none;
+}
+
+.gl-style-aurora .gl-row {
+    margin: 4px 0 6px;
+}
+
+.gl-style-aurora .gl-foot {
+    border-color: #262631;
+    color: #7c7c89;
+}
+
+.gl-style-aurora .gl-status {
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------- قالب: شیشه‌ای */
+body.griffin-standalone.gl-style-glass {
+    background-image: linear-gradient(140deg, #4f6ef7 0%, #7c4dff 42%, #12b8c9 100%);
+    background-color: #4f6ef7;
+}
+
+.gl-style-glass .griffin-login-card {
+    background: rgba(255, 255, 255, 0.76);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.66);
+    box-shadow: 0 30px 80px rgba(20, 30, 80, 0.28);
+}
+
+.gl-style-glass .gl-field {
+    background: rgba(255, 255, 255, 0.66);
+    border-color: rgba(255, 255, 255, 0.9);
+}
+
+.gl-style-glass .gl-social {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.gl-style-glass .gl-tabs {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------------------------------------------------------------- قالب: گرادیانت */
+body.griffin-standalone.gl-style-gradient {
+    background-color: #f6f7fd;
+}
+
+.gl-style-gradient .griffin-login-card {
+    border: 0;
+    background: var(--gl-bg);
+    z-index: 0;
+}
+
+.gl-style-gradient .griffin-login-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--gl-radius) + 2px);
+    background: conic-gradient(from var(--gl-angle), #5b7cfa, #bb58e8, #34c6b6, #f5a524, #5b7cfa);
+    z-index: -1;
+    animation: gl-rotate 9s linear infinite;
+}
+
+.gl-style-gradient .gl-submit {
+    background: linear-gradient(100deg, #5b7cfa, #bb58e8 55%, #34c6b6);
+}
+
+@keyframes gl-rotate {
+    to {
+        --gl-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gl-style-gradient .griffin-login-card::before {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------- قالب: مینیمال */
+body.griffin-standalone.gl-style-minimal {
+    background-color: #f7f7f9;
+    background-image: none;
+}
+
+.gl-style-minimal .griffin-login-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 24px 8px;
+}
+
+.gl-style-minimal .gl-tabs {
+    background: transparent;
+    border-bottom: 1px solid var(--gl-line);
+    border-radius: 0;
+    padding: 0;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.gl-style-minimal .gl-tab {
+    flex: 0 0 auto;
+    padding: 10px 2px;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 12.5px;
+}
+
+.gl-style-minimal .gl-tab.is-active {
+    color: var(--gl-primary);
+    box-shadow: inset 0 -2px 0 var(--gl-primary) !important;
+}
+
+.gl-style-minimal .gl-field {
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--gl-line);
+    border-radius: 0;
+    padding-inline: 0;
+}
+
+.gl-style-minimal .gl-field:focus-within {
+    border-color: var(--gl-focus);
+    box-shadow: none;
+}
+
+.gl-style-minimal .gl-submit {
+    border-radius: 9px;
+    background: var(--gl-primary);
+    box-shadow: none;
+}
+
+.gl-style-minimal .gl-social {
+    border-color: var(--gl-line);
+    background: transparent;
+}
+
+.gl-style-minimal .gl-foot {
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- قالب: رنگ نرم */
+body.griffin-standalone.gl-style-soft {
+    background-color: #eef1fd;
+    background-image: radial-gradient(800px 400px at 80% 0%, rgba(120, 140, 240, 0.18), transparent 65%);
+}
+
+.gl-style-soft .griffin-login-card {
+    border: 0;
+    background: #ffffff;
+    box-shadow: 0 22px 55px rgba(90, 105, 190, 0.16);
+}
+
+.gl-style-soft .gl-field {
+    background: #f4f5fb;
+    border-color: transparent;
+    border-radius: 999px;
+    padding: 10px 18px;
+}
+
+.gl-style-soft .gl-submit {
+    border-radius: 999px;
+}
+
+.gl-style-soft .gl-social {
+    border-radius: 999px;
+    background: #f4f5fb;
+    border-color: transparent;
+}
+
+.gl-style-soft .gl-tabs {
+    border-radius: 999px;
+}
+
+/* ---------------------------------------------------------------- قالب: تیره */
+body.griffin-standalone.gl-style-dark {
+    background-color: #070d1a;
+    background-image: radial-gradient(900px 460px at 20% -10%, rgba(70, 100, 210, 0.24), transparent 62%);
+}
+
+.griffin-login-shell.gl-style-dark {
+    --gl-bg: #111a2e;
+    --gl-card: #16233c;
+    --gl-text: #e9effc;
+    --gl-muted: #9db0d4;
+    --gl-line: #233250;
+    --gl-field: #0d1526;
+    --gl-soft: #16223a;
+    --gl-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------------------------------------------- قالب: نئون */
+body.griffin-standalone.gl-style-neon {
+    background-color: #05060f;
+    background-image: radial-gradient(700px 400px at 50% 0%, rgba(120, 90, 255, 0.22), transparent 65%);
+}
+
+.griffin-login-shell.gl-style-neon {
+    --gl-bg: #0c0d1c;
+    --gl-card: #14152a;
+    --gl-text: #f2f0ff;
+    --gl-muted: #a39dcb;
+    --gl-line: #382e75;
+    --gl-field: #111228;
+    --gl-soft: #17162f;
+    --gl-shadow: 0 0 0 1px rgba(139, 123, 255, 0.45), 0 0 48px rgba(139, 123, 255, 0.3);
+}
+
+.gl-style-neon .gl-submit {
+    background: linear-gradient(135deg, #8b7bff, #ff4ecd);
+    box-shadow: 0 0 26px rgba(139, 123, 255, 0.5);
+}
+
+.gl-style-neon .gl-field:focus-within {
+    box-shadow: 0 0 0 3px rgba(180, 168, 255, 0.26), 0 0 20px rgba(139, 123, 255, 0.35);
+}
+
+.gl-style-neon .gl-tab.is-active,
+.gl-style-neon .gl-method.is-active {
+    background: #241f45;
+    color: #fff;
+}
+
+/* ---------------------------------------------------------------- قالب: بدون حاشیه */
+body.griffin-standalone.gl-style-borderless {
+    background-color: #ffffff;
+    background-image: none;
+}
+
+.gl-style-borderless .griffin-login-card {
+    border: 0;
+    padding: 36px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.gl-style-borderless .gl-field {
+    background: #f3f5fa;
+    border-color: transparent;
+    border-radius: 14px;
+}
+
+.gl-style-borderless .gl-social {
+    background: #f3f5fa;
+    border-color: transparent;
+}
+
+/* ---------------------------------------------------------------- قالب: دو بخشی */
+.griffin-login-shell.gl-style-split {
+    max-width: 940px;
+}
+
+.gl-style-split .gl-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-line);
+    border-radius: calc(var(--gl-radius) + 4px);
+    overflow: hidden;
+    box-shadow: var(--gl-shadow);
+}
+
+.gl-style-split .griffin-login-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.gl-style-split .gl-aside {
+    position: relative;
+    padding: 40px 32px;
+    color: #fff;
+    background: linear-gradient(155deg, var(--gl-primary) 0%, #16213f 78%);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.gl-style-split .gl-aside::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    bottom: -110px;
+    inset-inline-start: -70px;
+}
+
+.gl-style-split .gl-aside-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.gl-style-split .gl-aside .gl-brand-text strong,
+.gl-style-split .gl-aside .gl-brand-text small {
+    color: #fff;
+}
+
+.gl-style-split .gl-aside .gl-brand-text small {
+    opacity: 0.75;
+}
+
+.gl-style-split .gl-aside .gl-mark {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    color: #fff;
+}
+
+.gl-style-split .gl-aside-title {
+    margin: 26px 0 8px;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.gl-style-split .gl-aside-text {
+    margin: 0 0 20px;
+    font-size: 12.5px;
+    line-height: 1.9;
+    opacity: 0.82;
+}
+
+.gl-style-split .gl-benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gl-style-split .gl-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.gl-style-split .gl-benefits svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+    color: #d1fae5;
+}
+
+.gl-style-split .gl-aside-img {
+    margin-top: 22px;
+    max-width: 100%;
+    border-radius: 14px;
+}
+
+.gl-style-split .gl-aside .gl-brand {
+    justify-content: flex-start;
+}
+
+/* ---------------------------------------------------------------- قالب: فشرده */
+.griffin-login-shell.gl-style-compact {
+    max-width: 380px;
+}
+
+.gl-style-compact .griffin-login-card {
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.gl-style-compact .gl-head {
+    margin-bottom: 12px;
+}
+
+.gl-style-compact .gl-title {
+    font-size: 17px;
+}
+
+.gl-style-compact .gl-sub {
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.gl-style-compact .gl-form {
+    gap: 7px;
+}
+
+.gl-style-compact .gl-field {
+    padding: 6px 10px;
+}
+
+.gl-style-compact .gl-submit {
+    padding: 10px;
+    font-size: 12.5px;
+}
+
+.gl-style-compact .gl-brand-wrap,
+.gl-style-compact .gl-brand {
+    margin-bottom: 10px;
+}
+
+.gl-style-compact .gl-tabs {
+    margin-bottom: 12px;
+}
+
+.gl-style-compact .gl-social {
+    padding: 8px;
+    font-size: 11.5px;
+}
+
+.gl-style-compact .gl-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 10px;
+}
+
+/* ---------------------------------------------------------------- تم تیره (خودکار) */
+.griffin-login-shell[data-theme="dark"] {
+    --gl-text: #eef2ff;
+    --gl-muted: #9dabc9;
+    --gl-line: #2b3856;
+    --gl-field: #0b1424;
+    --gl-soft: #0a1120;
+    --gl-bg: #101a2e;
+    --gl-card: #1c2942;
+    --gl-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* روشن‌تر کردن دکمه در حالت تیره تا کنتراست حفظ شود */
+.griffin-login-shell[data-theme="dark"] .gl-submit {
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--gl-primary) 62%, #ffffff),
+        color-mix(in srgb, var(--gl-primary) 78%, #6b7dff)
+    );
+}
+
+.griffin-login-shell[data-theme="dark"] .gl-tab.is-active,
+.griffin-login-shell[data-theme="dark"] .gl-method.is-active {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.griffin-login-shell[data-theme="dark"] .gl-foot {
+    color: #aab7d4;
+}
+
+.griffin-login-shell[data-theme="dark"] .gl-social {
+    background: var(--gl-field);
+}
+
+/* ---------------------------------------------------------------- مودال ورود */
+.griffin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.griffin-modal[hidden] {
+    display: none;
+}
+
+.griffin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 10, 22, 0.72);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    animation: gl-fade 0.18s ease;
+}
+
+.griffin-modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(440px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    animation: gl-pop 0.2s ease;
+    scrollbar-width: thin;
+}
+
+.griffin-modal-dialog::-webkit-scrollbar {
+    width: 6px;
+}
+
+.griffin-modal-close {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    z-index: 6;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(15, 23, 42, 0.06);
+    color: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.16s ease;
+}
+
+.griffin-modal-close:hover {
+    background: rgba(15, 23, 42, 0.14);
+}
+
+.griffin-modal-open {
+    overflow: hidden;
+}
+
+@keyframes gl-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gl-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------- دکمه شناور */
+.griffin-floating {
+    position: fixed;
+    inset-inline-end: 18px;
+    bottom: 18px;
+    z-index: 99990;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gl-brand, #3155a6);
+    color: #fff;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
+    text-decoration: none;
+    transition: transform 0.16s ease;
+}
+
+.griffin-floating:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.griffin-floating .glf-ico svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ---------------------------------------------------------------- کارت حساب */
+.griffin-account-card {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 22px;
+    border: 1px solid #e3e8f3;
+    border-radius: 18px;
+    background: #fff;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    box-shadow: 0 18px 45px rgba(22, 40, 90, 0.1);
+}
+
+.gac-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.gac-avatar {
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+}
+
+.gac-head strong {
+    display: block;
+    font-size: 14px;
+    color: #172554;
+}
+
+.gac-head span {
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.gac-wallet {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #f2f5fd;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 14px;
+}
+
+.gac-wallet strong {
+    color: #172554;
+}
+
+.gac-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.gac-btn {
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e3e8f3;
+    background: #fff;
+    color: #172554;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gac-btn.primary {
+    background: #3155a6;
+    border-color: #3155a6;
+    color: #fff;
+}
+
+.gac-btn.danger {
+    color: #e11d48;
+    border-color: #fbd5dd;
+}
+
+/* ---------------------------------------------------------------- علاقه‌مندی */
+.griffin-wish {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-inline-start: 10px;
+    padding: 9px 11px;
+    border: 1px solid #e3e8f3;
+    border-radius: 8px;
+    background: #fff;
+    color: #94a3b8;
+    line-height: 0;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.griffin-wish svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+}
+
+.griffin-wish:hover {
+    color: #f43f5e;
+    border-color: #fda4af;
+    transform: translateY(-1px);
+}
+
+.griffin-wish[aria-pressed="true"],
+.griffin-wish.is-on {
+    border-color: #f43f5e;
+    color: #f43f5e;
+}
+
+.griffin-wish[aria-pressed="true"] svg,
+.griffin-wish.is-on svg {
+    fill: currentColor;
+}
+
+/* قلب روی کارت محصولات: گوشهٔ تصویر، بدون آنکه روی عنوان بیفتد */
+.griffin-wish-loop {
+    position: absolute;
+    inset-inline-end: 10px;
+    top: 10px;
+    margin: 0;
+    padding: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 1px 6px rgba(2, 6, 23, 0.14);
+    z-index: 2;
+}
+
+.griffin-wish-loop svg {
+    width: 16px;
+    height: 16px;
+}
+
+.woocommerce ul.products li.product {
+    position: relative;
+}
+
+/* ---------------------------------------------------------------- پس‌زمینه صفحه در حالت تیره */
+body.griffin-standalone[data-gl-theme="dark"] {
+    background-color: #070b16;
+    background-image:
+        radial-gradient(1000px 520px at 18% -10%, rgba(86, 108, 240, 0.2), transparent 60%),
+        radial-gradient(900px 520px at 100% 100%, rgba(160, 70, 240, 0.12), transparent 58%);
+}
+
+body.griffin-standalone.gl-style-minimal[data-gl-theme="dark"] {
+    background-color: #0b1020;
+    background-image: none;
+}
+
+body.griffin-standalone.gl-style-borderless[data-gl-theme="dark"] {
+    background-color: #0a0f1a;
+    background-image: none;
+}
+
+body.griffin-standalone.gl-style-glass[data-gl-theme="dark"] {
+    background-image: linear-gradient(140deg, #1c2a63 0%, #33205e 44%, #0b3b4a 100%);
+}
+
+body.griffin-standalone.is-preview[data-gl-theme="dark"] {
+    background-color: #070b16;
+}
+
+body.griffin-standalone.is-preview.gl-style-minimal[data-gl-theme="dark"] {
+    background-color: #0b1020;
+}
+
+body.griffin-standalone.is-preview.gl-style-borderless[data-gl-theme="dark"] {
+    background-color: #0a0f1a;
+}
+
+/* ---------------------------------------------------------------- واکنش‌گرا */
+@media (max-width: 560px) {
+    body.griffin-standalone {
+        padding: 20px 12px;
+        align-items: flex-start;
+    }
+
+    .griffin-login-card {
+        padding: 22px 18px;
+    }
+
+    .griffin-login-shell {
+        max-width: 100%;
+    }
+
+    .gl-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .gl-title {
+        font-size: 19px;
+    }
+
+    .gl-style-aurora .gl-title {
+        font-size: 23px;
+    }
+
+    .gl-style-aurora .griffin-login-card {
+        padding: 26px 18px;
+    }
+
+    .gl-style-split .gl-frame {
+        grid-template-columns: 1fr;
+    }
+
+    .gl-style-split .gl-aside {
+        display: none;
+    }
+
+    .griffin-modal {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .griffin-modal-dialog {
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .gl-socials.gl-count-2,
+    .gl-socials.gl-count-3,
+    .gl-socials.gl-count-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 360px) {
+    .gl-socials.gl-count-2,
+    .gl-socials.gl-count-3,
+    .gl-socials.gl-count-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================================
+ * ۱.۳.۳ — تمایز واقعی قالب‌ها + اجزای تازه
+ * (قدرت رمز، کد کشور، تاریخ شمسی، فیلدهای سفارشی)
+ * ================================================================== */
+
+/* ---------- اجزای تازه ---------- */
+
+.gl-strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: -6px 0 14px;
+    flex-wrap: wrap;
+}
+
+.gl-strength-bars {
+    display: flex;
+    gap: 4px;
+    flex: 1 1 120px;
+}
+
+.gl-strength-bars i {
+    display: block;
+    height: 5px;
+    flex: 1;
+    border-radius: 99px;
+    background: rgba(120, 130, 150, 0.22);
+    transition: background 0.2s ease;
+}
+
+.gl-strength[data-score="1"] .gl-strength-bars i.is-on { background: #ef4444; }
+.gl-strength[data-score="2"] .gl-strength-bars i.is-on { background: #f97316; }
+.gl-strength[data-score="3"] .gl-strength-bars i.is-on { background: #eab308; }
+.gl-strength[data-score="4"] .gl-strength-bars i.is-on { background: #22c55e; }
+.gl-strength[data-score="5"] .gl-strength-bars i.is-on { background: #16a34a; }
+
+.gl-strength-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.75;
+    white-space: nowrap;
+}
+
+.gl-strength[data-score="1"] .gl-strength-label { color: #ef4444; }
+.gl-strength[data-score="2"] .gl-strength-label { color: #f97316; }
+.gl-strength[data-score="3"] .gl-strength-label { color: #ca8a04; }
+.gl-strength[data-score="4"] .gl-strength-label { color: #16a34a; }
+.gl-strength[data-score="5"] .gl-strength-label { color: #15803d; }
+
+.gl-phone,
+.gl-date {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.gl-phone input,
+.gl-date select {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.gl-cc,
+.gl-cc-fixed {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: rgba(120, 130, 150, 0.12);
+    border: 1px solid rgba(120, 130, 150, 0.2);
+    font-size: 13px;
+    font-weight: 600;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.gl-cc {
+    max-width: 130px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.gl-date select {
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(120, 130, 150, 0.25);
+    background: transparent;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 13px;
+    color: inherit;
+}
+
+[data-theme="dark"] .gl-date select,
+.gl-style-aurora .gl-date select,
+.gl-style-neon .gl-date select {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.gl-field textarea {
+    width: 100%;
+    min-height: 84px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    resize: vertical;
+    padding: 0;
+}
+
+/* ---------- ساختار قالب موبایل ---------- */
+
+.griffin-login-shell.gl-layout-phone .gl-frame {
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+.griffin-login-shell.gl-layout-phone .griffin-login-card {
+    border-radius: 32px;
+    padding: 26px 22px 24px;
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+}
+
+.griffin-login-shell.gl-layout-phone .gl-head {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.griffin-login-shell.gl-layout-phone .gl-submit {
+    margin-top: auto;
+    border-radius: 16px;
+    padding: 15px 18px;
+    font-size: 15px;
+}
+
+.griffin-login-shell.gl-layout-phone .gl-alt {
+    text-align: center;
+}
+
+/* ---------- کلاسیک: کارت با نوار رنگی بالا و دکمه پررنگ ---------- */
+
+.gl-style-classic .griffin-login-card {
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.4);
+    overflow: hidden;
+}
+
+.gl-style-classic .griffin-login-card::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin: -28px -28px 22px;
+    background: linear-gradient(90deg, var(--gl-brand), var(--gl-focus-brand));
+}
+
+.gl-style-classic .gl-field {
+    border-radius: 10px;
+    background: #f4f6fa;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gl-style-classic .gl-submit {
+    border-radius: 10px;
+    letter-spacing: 0;
+    font-weight: 700;
+    box-shadow: 0 10px 22px -12px rgba(var(--gl-brand-rgb), 0.9);
+}
+
+.gl-style-classic .gl-tabs {
+    border-radius: 10px;
+    background: #f1f4f9;
+}
+
+/* ---------- مینیمال: بدون کارت بصری، تیتر بزرگ، دکمه مشکی ---------- */
+
+.gl-style-minimal .griffin-login-card {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+.gl-style-minimal .gl-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 6px;
+}
+
+.gl-style-minimal .gl-sub {
+    font-size: 13.5px;
+    max-width: 34ch;
+}
+
+.gl-style-minimal .gl-field {
+    border: 0;
+    border-bottom: 2px solid rgba(15, 23, 42, 0.14);
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 0;
+}
+
+.gl-style-minimal .gl-field:focus-within {
+    border-bottom-color: var(--gl-brand);
+    box-shadow: none;
+}
+
+.gl-style-minimal .gl-submit {
+    background: #111827;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: none;
+    font-weight: 700;
+}
+
+.gl-style-minimal .gl-socials {
+    justify-content: flex-start;
+}
+
+.gl-style-minimal .gl-social {
+    border-radius: 8px;
+    background: #f3f4f6;
+    border: 0;
+}
+
+/* ---------- بدون حاشیه: فرم شناور روی پس‌زمینه، فقط خط زیر فیلد ---------- */
+
+.gl-style-borderless .griffin-login-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+}
+
+.gl-style-borderless .gl-frame {
+    max-width: 430px;
+}
+
+.gl-style-borderless .gl-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.gl-style-borderless .gl-field {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+    border-radius: 0;
+    padding: 10px 0;
+}
+
+.gl-style-borderless .gl-field:focus-within {
+    border-bottom: 2px solid var(--gl-brand);
+    box-shadow: none;
+    padding-bottom: 9px;
+}
+
+.gl-style-borderless .gl-ico {
+    background: transparent;
+    color: var(--gl-brand);
+    width: 26px;
+    height: 26px;
+}
+
+.gl-style-borderless .gl-submit {
+    background: transparent;
+    color: var(--gl-brand);
+    border: 0;
+    box-shadow: none;
+    padding: 12px 0;
+    justify-content: flex-start;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.gl-style-borderless .gl-submit::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+    margin-inline-start: 12px;
+}
+
+/* ---------- فشرده: کارت کوچک، فیلدهای بی‌آیکون، دکمه ریز ---------- */
+
+.griffin-login-shell.gl-style-compact .gl-frame {
+    max-width: 348px;
+}
+
+.gl-style-compact .griffin-login-card {
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.5);
+    background: #fbfcfe;
+}
+
+.gl-style-compact .gl-ico {
+    display: none;
+}
+
+.gl-style-compact .gl-field {
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    padding: 8px 10px;
+    min-height: 0;
+}
+
+.gl-style-compact .gl-label {
+    font-size: 10.5px;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.gl-style-compact .gl-field input {
+    font-size: 13px;
+}
+
+.gl-style-compact .gl-submit {
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.gl-style-compact .gl-social {
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+}
+
+.gl-style-compact .gl-socials {
+    gap: 6px;
+}
+
+/* ---------- تیره: تخت، بدون سایه، دکمه سفید ---------- */
+
+.griffin-login-shell.gl-style-dark .griffin-login-card {
+    background: #14161c;
+    border: 1px solid #262a35;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.gl-style-dark .gl-field {
+    background: #1b1f27;
+    border: 1px solid #2b3140;
+    border-radius: 10px;
+}
+
+.gl-style-dark .gl-field:focus-within {
+    border-color: #8b93a7;
+    box-shadow: none;
+}
+
+.gl-style-dark .gl-submit {
+    background: #f4f5f7;
+    color: #14161c;
+    border-radius: 10px;
+    box-shadow: none;
+    font-weight: 800;
+}
+
+.gl-style-dark .gl-social {
+    background: #1b1f27;
+    border: 1px solid #2b3140;
+    border-radius: 10px;
+}
+
+.gl-style-dark .gl-tab.is-active,
+.gl-style-dark .gl-method.is-active {
+    background: #f4f5f7;
+    color: #14161c;
+}
+
+/* ---------- نئون: مشکی، هاله نئونی، تایپوگرافی تکنیکال ---------- */
+
+.griffin-login-shell.gl-style-neon {
+    background:
+        radial-gradient(600px 300px at 15% -10%, rgba(255, 0, 153, 0.22), transparent 70%),
+        radial-gradient(500px 260px at 90% 110%, rgba(0, 229, 255, 0.18), transparent 70%),
+        #05060a;
+}
+
+.gl-style-neon .griffin-login-card {
+    background: rgba(10, 11, 18, 0.92);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(255, 0, 153, 0.18), 0 0 46px -8px rgba(0, 229, 255, 0.45);
+    position: relative;
+}
+
+.gl-style-neon .griffin-login-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(255, 0, 153, 0.9), rgba(0, 229, 255, 0.9));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.gl-style-neon .gl-label {
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #7ef0ff;
+    opacity: 0.85;
+}
+
+.gl-style-neon .gl-field {
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 4px;
+}
+
+.gl-style-neon .gl-field:focus-within {
+    border-color: #00e5ff;
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18), 0 0 22px -6px rgba(0, 229, 255, 0.8);
+}
+
+.gl-style-neon .gl-submit {
+    background: linear-gradient(95deg, #ff0099, #7b2bff 45%, #00e5ff);
+    border-radius: 4px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 12.5px;
+    box-shadow: 0 0 24px -6px rgba(255, 0, 153, 0.8);
+}
+
+.gl-style-neon .gl-title {
+    letter-spacing: -0.3px;
+    text-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+}
+
+.gl-style-neon .gl-social {
+    border-radius: 4px;
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: rgba(0, 229, 255, 0.04);
+}
+
+/* ---------- آرورا: کارت شیشه‌ای تیره با هاله بنفش ---------- */
+
+.gl-style-aurora .griffin-login-card {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* ---------- اجتماعی: آیکون‌ها، دکمه‌ها، درون‌خطی ---------- */
+
+.gl-social-inline .gl-social-text { display: none; }
+.gl-social-inline .gl-socials { justify-content: center; gap: 8px; }
+.gl-social-inline .gl-social {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+}
+.gl-social-none .gl-socials,
+.gl-social-none .gl-or { display: none; }
+
+.gl-social-buttons .gl-socials { flex-direction: column; }
+.gl-social-buttons .gl-social { width: 100%; justify-content: center; }
+
+/* ---------- چگالی ---------- */
+
+.gl-density-tight .gl-body { gap: 10px; }
+.gl-density-tight .gl-head { margin-bottom: 12px; }
+.gl-density-airy .gl-body { gap: 18px; }
+.gl-density-airy .gl-head { margin-bottom: 26px; }
+
+/* ---------- موبایل ---------- */
+
+@media (max-width: 520px) {
+    .griffin-login-shell .gl-frame {
+        max-width: 100%;
+    }
+
+    .gl-phone {
+        flex-wrap: nowrap;
+    }
+
+    .gl-date {
+        flex-wrap: wrap;
+    }
+
+    .gl-date select {
+        flex: 1 1 30%;
+    }
+
+    .gl-strength {
+        margin-top: -2px;
+    }
+}
+
+/* ---------- Griffin 1.3.4: علاقه‌مندی‌ها و پاپ‌آپ ---------- */
+
+/* پاپ‌آپ همیشه در مرکز صفحه؛ immune به تم */
+body .griffin-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 18px !important;
+    margin: 0 !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+}
+
+body .griffin-modal[hidden] {
+    display: none !important;
+}
+
+body .griffin-modal .griffin-modal-dialog {
+    position: relative !important;
+    margin: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+}
+
+/* قلب روی کارت محصول در فروشگاه */
+.griffin-wish-loop {
+    position: absolute;
+    z-index: 5;
+    top: 10px;
+    inset-inline-end: 10px;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid #e3e8f3;
+    background: rgba(255, 255, 255, 0.92);
+    color: #64748b;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.griffin-wish-loop:hover {
+    color: #f43f5e;
+    border-color: #f43f5e;
+}
+
+.griffin-wish-loop.is-on {
+    color: #f43f5e;
+    border-color: #f43f5e;
+}
+
+/* شمارندهٔ علاقه‌مندی برای هدر */
+.griffin-wish-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: inherit;
+    line-height: 1;
+}
+
+.griffin-wish-counter .griffin-wish-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f43f5e;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* صفحهٔ علاقه‌مندی‌ها */
+.griffin-wish-page {
+    max-width: 960px;
+    margin: 0 auto;
+    font: inherit;
+}
+
+.griffin-wish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.griffin-wish-card {
+    border: 1px solid #e3e8f3;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.griffin-wish-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.griffin-wish-card .griffin-wish-name {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #0f172a;
+    text-decoration: none;
+}
+
+.griffin-wish-card .griffin-wish {
+    margin: 0 12px 12px;
+}
+
+/* دکمه شناور ورود در موبایل */
+@media (max-width: 640px) {
+    .griffin-wish-loop {
+        width: 32px !important;
+        height: 32px !important;
+    }
+}
+
+/* Griffin 1.3.4: اندازه فونت قابل تنظیم فرم */
+.griffin-login-shell {
+    font-size: var(--gl-fsize, 14px);
+}
+
+.griffin-login-shell .gl-label,
+.griffin-login-shell .gl-field input,
+.griffin-login-shell .gl-sub,
+.griffin-login-shell .gl-alt {
+    font-size: 0.92em;
+}
+
+/* قفل محتوای ویژه */
+.griffin-pro-lock {
+    display: block;
+    padding: 14px 18px;
+    border: 1px dashed rgba(109, 94, 252, 0.5);
+    border-radius: 12px;
+    background: rgba(109, 94, 252, 0.06);
+    text-align: center;
+}
+
+.griffin-pro-lock p {
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.griffin-pro-cta {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: #6d5efc;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+/* =====================================================================
+ * 1.3.4.4 - Design tokens (no templates)
+ * Every visual value comes from --gl-* variables printed inline by
+ * Griffin_Login::design_css_vars(). Nothing here is layout-specific.
+ * ================================================================== */
+
+.griffin-login-shell {
+    --gl-brand: #ff7fff;
+    --gl-brand-rgb: 255 127 255;
+    --gl-on-brand: #0b0b14;
+    --gl-glow: #ff7fff;
+    --gl-glow-rgb: 255 127 255;
+    --gl-glow-strength: 26px;
+    --gl-card-bg: #0b0b14;
+    --gl-page-bg: #05050a;
+    --gl-user-text: #fef7ff;
+    --gl-user-bg: #0b0b14;
+    --gl-muted: #b8b6c0;
+    --gl-line: rgba(255, 255, 255, 0.14);
+    --gl-input-bg: #14141f;
+    --gl-input-text: #fef7ff;
+    --gl-focus-brand: #69e0cd;
+    --gl-focus-rgb: 105 224 205;
+    --gl-error: #ff6b81;
+    --gl-success: #69e0cd;
+    --gl-overlay: rgba(5, 5, 10, 0.55);
+    --gl-font: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+    --gl-title-size: 26px;
+    --gl-title-weight: 800;
+    --gl-title-align: center;
+    --gl-label-size: 13px;
+    --gl-label-weight: 600;
+    --gl-fsize: 14px;
+    --gl-btn-size: 15px;
+    --gl-lh: 1.8;
+    --gl-radius: 24px;
+    --gl-input-radius: 14px;
+    --gl-btn-radius: 14px;
+    --gl-pad: 34px;
+    --gl-maxw: 440px;
+    --gl-gap: 16px;
+    --gl-border-w: 1px;
+    --gl-input-h: 48px;
+    font-family: var(--gl-font);
+    font-size: var(--gl-fsize);
+    color: var(--gl-user-text);
+}
+
+/* Light surface: only the surfaces flip, the brand colour survives. */
+/* inline tokens are printed by design_css_vars(), so light needs !important */
+.griffin-login-shell[data-theme="light"],
+.griffin-login-shell.gl-light {
+    --gl-card-bg: #ffffff !important;
+    --gl-page-bg: #f2f5fc !important;
+    --gl-user-text: #101828 !important;
+    --gl-muted: #667085 !important;
+    --gl-line: rgba(16, 24, 40, 0.12) !important;
+    --gl-input-bg: #f7f8fb !important;
+    --gl-input-text: #101828 !important;
+    --gl-overlay: rgba(242, 245, 252, 0.72) !important;
+    --gl-on-brand: #ffffff !important;
+}
+
+.griffin-login-shell *,
+.griffin-login-shell *::before,
+.griffin-login-shell *::after {
+    box-sizing: border-box;
+}
+
+.griffin-login-shell .gl-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    min-height: 100%;
+    padding: clamp(18px, 5vw, 56px);
+    background: var(--gl-page-bg);
+    color: var(--gl-user-text);
+    font-family: var(--gl-font);
+    overflow: hidden;
+}
+
+.griffin-login-shell .gl-bgimg {
+    position: absolute;
+    inset: 0;
+    background: var(--gl-overlay);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.griffin-login-shell.gl-has-bgimg .gl-frame {
+    background-color: transparent;
+}
+
+.griffin-login-shell .gl-aside {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 420px;
+    align-self: stretch;
+    display: none;
+    padding: 34px;
+    color: var(--gl-user-text);
+}
+
+.griffin-login-shell .gl-aside-title {
+    margin: 22px 0 10px;
+    font-size: calc(var(--gl-title-size) * 0.85);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.griffin-login-shell .gl-aside-text {
+    margin: 0 0 18px;
+    color: var(--gl-muted);
+    line-height: var(--gl-lh);
+    font-size: calc(var(--gl-fsize) - 1px);
+}
+
+.griffin-login-shell .gl-benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.griffin-login-shell .gl-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gl-muted);
+    font-size: calc(var(--gl-fsize) - 1px);
+}
+
+.griffin-login-shell .gl-benefits svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: var(--gl-brand);
+}
+
+.griffin-login-shell .gl-aside-img {
+    width: 100%;
+    margin-top: 24px;
+    border-radius: var(--gl-radius);
+    display: block;
+}
+
+.griffin-login-shell .gl-card,
+.griffin-login-shell .griffin-login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--gl-maxw);
+    margin: 0 auto;
+    padding: var(--gl-pad);
+    border-radius: var(--gl-radius);
+    background: var(--gl-card-bg);
+    color: var(--gl-user-text);
+    border: var(--gl-border-w) solid var(--gl-line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-gap);
+}
+
+.griffin-login-shell.gl-has-shadow .gl-card {
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35), 0 0 var(--gl-glow-strength) rgba(var(--gl-glow-rgb), 0.30);
+}
+
+.griffin-login-shell.gl-flat .gl-card {
+    box-shadow: none;
+}
+
+/* ---------- header ---------- */
+
+.griffin-login-shell .gl-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: var(--gl-title-align);
+    align-items: var(--gl-title-align);
+}
+
+.griffin-login-shell .gl-title {
+    margin: 0;
+    font-size: var(--gl-title-size);
+    font-weight: var(--gl-title-weight);
+    line-height: 1.35;
+    color: var(--gl-user-text);
+    text-align: var(--gl-title-align);
+    width: 100%;
+}
+
+.griffin-login-shell .gl-sub {
+    margin: 0;
+    color: var(--gl-muted);
+    font-size: calc(var(--gl-fsize) - 1px);
+    line-height: var(--gl-lh);
+    text-align: var(--gl-title-align);
+    width: 100%;
+}
+
+.griffin-login-shell .gl-brand-wrap {
+    display: flex;
+    justify-content: var(--gl-title-align);
+    width: 100%;
+}
+
+/* ---------- tabs / methods ---------- */
+
+.griffin-login-shell .gl-tabs {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: calc(var(--gl-input-radius) + 4px);
+    background: rgba(var(--gl-glow-rgb), 0.10);
+    border: 1px solid var(--gl-line);
+}
+
+.griffin-login-shell .gl-tab {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--gl-muted);
+    font: inherit;
+    font-size: calc(var(--gl-fsize) - 1px);
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: var(--gl-input-radius);
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.griffin-login-shell .gl-tab.is-active {
+    color: var(--gl-on-brand);
+    background: var(--gl-brand);
+}
+
+.griffin-login-shell .gl-tab-pill {
+    display: none;
+}
+
+.griffin-login-shell .gl-methods {
+    display: inline-flex;
+    align-self: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(var(--gl-glow-rgb), 0.08);
+}
+
+.griffin-login-shell .gl-method {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--gl-muted);
+    font: inherit;
+    font-size: calc(var(--gl-fsize) - 2px);
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.griffin-login-shell .gl-method.is-active {
+    background: var(--gl-brand);
+    color: var(--gl-on-brand);
+    font-weight: 700;
+}
+
+/* ---------- fields ---------- */
+
+.griffin-login-shell .gl-body,
+.griffin-login-shell .gl-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-gap);
+}
+
+.griffin-login-shell .gl-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gl-gap);
+    margin: 0;
+}
+
+.griffin-login-shell .gl-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+}
+
+.griffin-login-shell .gl-field-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.griffin-login-shell .gl-label {
+    font-size: var(--gl-label-size);
+    font-weight: var(--gl-label-weight);
+    color: var(--gl-muted);
+    order: 0;
+}
+
+.griffin-login-shell .gl-input,
+.griffin-login-shell .gl-field input[type="text"],
+.griffin-login-shell .gl-field input[type="email"],
+.griffin-login-shell .gl-field input[type="password"],
+.griffin-login-shell .gl-field input[type="tel"],
+.griffin-login-shell .gl-field input[type="number"],
+.griffin-login-shell .gl-field input[type="date"],
+.griffin-login-shell .gl-field select,
+.griffin-login-shell .gl-field textarea {
+    width: 100%;
+    height: var(--gl-input-h);
+    padding: 0 14px;
+    border-radius: var(--gl-input-radius);
+    border: var(--gl-border-w) solid var(--gl-line);
+    background: var(--gl-input-bg);
+    color: var(--gl-input-text);
+    font-family: inherit;
+    font-size: var(--gl-fsize);
+    line-height: var(--gl-input-h);
+    outline: 0;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.griffin-login-shell .gl-field textarea {
+    height: auto;
+    min-height: 92px;
+    line-height: var(--gl-lh);
+    padding: 12px 14px;
+}
+
+.griffin-login-shell .gl-field input::placeholder,
+.griffin-login-shell .gl-field textarea::placeholder {
+    color: var(--gl-muted);
+    opacity: 0.72;
+}
+
+.griffin-login-shell .gl-field input:focus,
+.griffin-login-shell .gl-field select:focus,
+.griffin-login-shell .gl-field textarea:focus {
+    border-color: var(--gl-focus-brand);
+    box-shadow: 0 0 0 3px rgba(var(--gl-focus-rgb), 0.22);
+}
+
+.griffin-login-shell .gl-field.has-error input,
+.griffin-login-shell .gl-field.has-error select {
+    border-color: var(--gl-error);
+}
+
+/* icon inside the input */
+.griffin-login-shell .gl-ico {
+    display: none;
+}
+
+.griffin-login-shell.gl-has-icons .gl-ico {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset-inline-start: 12px;
+    top: calc(var(--gl-input-h) / 2 + var(--gl-label-size) + 4px);
+    width: 20px;
+    height: 20px;
+    color: var(--gl-muted);
+    pointer-events: none;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.griffin-login-shell.gl-has-icons .gl-field input:not([type="checkbox"]),
+.griffin-login-shell.gl-has-icons .gl-field select {
+    padding-inline-start: 40px;
+}
+
+.griffin-login-shell.gl-has-icons .gl-label-inside .gl-ico,
+.griffin-login-shell.gl-has-icons .gl-label-top .gl-ico {
+    top: auto;
+    bottom: calc(var(--gl-input-h) / 2);
+    transform: translateY(50%);
+}
+
+/* label positions */
+.griffin-login-shell .gl-label-hidden .gl-label {
+    display: none;
+}
+
+.griffin-login-shell .gl-label-inside .gl-field-body {
+    gap: 0;
+}
+
+.griffin-login-shell .gl-label-inside .gl-label {
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--gl-fsize);
+    font-weight: 500;
+    pointer-events: none;
+    transition: all 0.16s ease;
+}
+
+.griffin-login-shell.gl-has-icons .gl-label-inside .gl-label {
+    inset-inline-start: 40px;
+}
+
+.griffin-login-shell .gl-label-inside .gl-field-body:focus-within .gl-label,
+.griffin-login-shell .gl-label-inside .gl-field-body:has(input:not(:placeholder-shown)) .gl-label,
+.griffin-login-shell .gl-label-inside .gl-field-body:has(input.has-value) .gl-label,
+.griffin-login-shell .gl-label-inside .gl-field-body:has(select) .gl-label,
+.griffin-login-shell .gl-label-inside .gl-field-body:has(textarea:not(:placeholder-shown)) .gl-label {
+    top: 0;
+    transform: translateY(-50%) scale(0.84);
+    padding: 0 6px;
+    background: var(--gl-card-bg);
+    border-radius: 6px;
+    font-size: var(--gl-label-size);
+}
+
+/* input styles */
+.griffin-login-shell .gl-input-underline .gl-field input:not([type="checkbox"]),
+.griffin-login-shell .gl-input-underline .gl-field select {
+    background: transparent;
+    border-width: 0 0 var(--gl-border-w);
+    border-radius: 0;
+    padding-inline: 0;
+}
+
+.griffin-login-shell.gl-has-icons .gl-input-underline .gl-field input:not([type="checkbox"]) {
+    padding-inline-start: 32px;
+}
+
+.griffin-login-shell .gl-input-filled .gl-field input:not([type="checkbox"]),
+.griffin-login-shell .gl-input-filled .gl-field select {
+    background: rgba(var(--gl-glow-rgb), 0.10);
+    border-color: transparent;
+}
+
+.griffin-login-shell .gl-input-glass .gl-field input:not([type="checkbox"]),
+.griffin-login-shell .gl-input-glass .gl-field select {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* phone group */
+.griffin-login-shell .gl-phone {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+}
+
+.griffin-login-shell .gl-phone select {
+    padding-inline: 8px;
+    text-align: center;
+}
+
+/* password eye */
+.griffin-login-shell .gl-eye {
+    position: absolute;
+    inset-inline-end: 10px;
+    bottom: 0;
+    height: var(--gl-input-h);
+    width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--gl-muted);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.griffin-login-shell .gl-eye.is-on {
+    color: var(--gl-brand);
+}
+
+.light .griffin-login-shell .gl-eye,
+.griffin-login-shell[data-theme="light"] .gl-eye {
+    color: #667085;
+}
+
+/* row + check + links */
+.griffin-login-shell .gl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.griffin-login-shell .gl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: calc(var(--gl-fsize) - 2px);
+    color: var(--gl-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.griffin-login-shell .gl-check input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border-radius: 4px;
+    border: var(--gl-border-w) solid var(--gl-line);
+    background: var(--gl-input-bg);
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+}
+
+.griffin-login-shell .gl-check input:checked {
+    background: var(--gl-brand);
+    border-color: var(--gl-brand);
+}
+
+.griffin-login-shell .gl-check input:checked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: no-repeat center/10px 10px url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b14' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+}
+
+.griffin-login-shell .gl-link,
+.griffin-login-shell .gl-link-strong {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--gl-brand);
+    font: inherit;
+    font-size: calc(var(--gl-fsize) - 2px);
+    font-weight: 700;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.griffin-login-shell .gl-link:hover,
+.griffin-login-shell .gl-link-strong:hover {
+    text-decoration: underline;
+}
+
+/* submit variants */
+.griffin-login-shell .gl-submit {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--gl-input-h);
+    padding: 0 22px;
+    border-radius: var(--gl-btn-radius);
+    border: var(--gl-border-w) solid transparent;
+    background: var(--gl-brand);
+    color: var(--gl-on-brand);
+    font-family: inherit;
+    font-size: var(--gl-btn-size);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(var(--gl-brand-rgb), 0.32), 0 0 var(--gl-glow-strength) rgba(var(--gl-glow-rgb), 0.42);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.griffin-login-shell .gl-submit:hover {
+    transform: translateY(-1px);
+    filter: saturate(1.08);
+}
+
+.griffin-login-shell .gl-submit:active {
+    transform: translateY(0);
+}
+
+.griffin-login-shell .gl-submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none;
+}
+
+.griffin-login-shell .gl-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+.griffin-login-shell .gl-btn-full .gl-submit {
+    width: 100%;
+}
+
+.griffin-login-shell .gl-btn-inline .gl-submit {
+    align-self: flex-start;
+}
+
+.griffin-login-shell .gl-btn-solid .gl-submit {
+    box-shadow: none;
+    border-radius: var(--gl-btn-radius);
+}
+
+.griffin-login-shell .gl-btn-outline .gl-submit {
+    background: transparent;
+    color: var(--gl-brand);
+    border-color: var(--gl-brand);
+    box-shadow: none;
+}
+
+.griffin-login-shell .gl-btn-soft .gl-submit {
+    background: rgba(var(--gl-brand-rgb), 0.14);
+    color: var(--gl-brand);
+    box-shadow: none;
+}
+
+/* social buttons */
+.griffin-login-shell .gl-socials {
+    display: grid;
+    gap: 10px;
+    grid-auto-flow: row;
+}
+
+.griffin-login-shell .gl-socials.gl-count-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.griffin-login-shell .gl-social {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: calc(var(--gl-input-h) - 4px);
+    padding: 0 14px;
+    border-radius: var(--gl-input-radius);
+    border: var(--gl-border-w) solid var(--gl-line);
+    background: transparent;
+    color: var(--gl-user-text);
+    font: inherit;
+    font-size: calc(var(--gl-fsize) - 1px);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.griffin-login-shell .gl-social:hover {
+    border-color: var(--gl-brand);
+    background: rgba(var(--gl-brand-rgb), 0.06);
+}
+
+.griffin-login-shell .gl-social svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+}
+
+.griffin-login-shell .gl-social-solid .gl-social,
+.griffin-login-shell .gl-social-solid a.gl-social {
+    background: var(--gl-card-bg);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.griffin-login-shell .gl-social-icon .gl-social span {
+    display: none;
+}
+
+.griffin-login-shell .gl-social-icon .gl-count-2 {
+    grid-template-columns: 56px 56px;
+    justify-content: center;
+}
+
+.griffin-login-shell .gl-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gl-muted);
+    font-size: calc(var(--gl-fsize) - 2px);
+}
+
+.griffin-login-shell .gl-or::before,
+.griffin-login-shell .gl-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--gl-line);
+}
+
+.griffin-login-shell .gl-alt {
+    margin: 2px 0 0;
+    text-align: center;
+    color: var(--gl-muted);
+    font-size: calc(var(--gl-fsize) - 2px);
+}
+
+/* notice / errors */
+.griffin-login-shell .gl-msg,
+.griffin-login-shell .gl-status {
+    border-radius: var(--gl-input-radius);
+    padding: 10px 12px;
+    font-size: calc(var(--gl-fsize) - 1px);
+    line-height: 1.7;
+    border: 1px solid transparent;
+}
+
+.griffin-login-shell .gl-msg.is-error,
+.griffin-login-shell .gl-status.is-error {
+    background: rgba(255, 107, 129, 0.12);
+    border-color: var(--gl-error);
+    color: var(--gl-error);
+}
+
+.griffin-login-shell .gl-msg.is-ok,
+.griffin-login-shell .gl-status.is-ok {
+    background: rgba(105, 224, 205, 0.12);
+    border-color: var(--gl-success);
+    color: var(--gl-success);
+}
+
+/* strength meter */
+.griffin-login-shell .gl-strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: -4px 0 0;
+}
+
+.griffin-login-shell .gl-strength-bars {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    flex: 1;
+    min-width: 120px;
+}
+
+.griffin-login-shell .gl-strength-bars i {
+    height: 5px;
+    border-radius: 99px;
+    background: var(--gl-line);
+    transition: background 0.2s ease;
+}
+
+.griffin-login-shell .gl-strength[data-score="1"] i:nth-child(-n+1) { background: #ef4444; }
+.griffin-login-shell .gl-strength[data-score="2"] i:nth-child(-n+2) { background: #f59e0b; }
+.griffin-login-shell .gl-strength[data-score="3"] i:nth-child(-n+3) { background: #eab308; }
+.griffin-login-shell .gl-strength[data-score="4"] i:nth-child(-n+4) { background: #22c55e; }
+.griffin-login-shell .gl-strength[data-score="5"] i:nth-child(-n+5) { background: #16a34a; }
+
+.griffin-login-shell .gl-strength-text {
+    font-size: calc(var(--gl-fsize) - 3px);
+    font-weight: 700;
+    color: var(--gl-muted);
+}
+
+.griffin-login-shell .gl-terms {
+    font-size: calc(var(--gl-fsize) - 2px);
+    color: var(--gl-muted);
+    line-height: 1.8;
+}
+
+.griffin-login-shell .gl-captcha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: calc(var(--gl-fsize) - 1px);
+    color: var(--gl-muted);
+}
+
+/* responsive */
+@media (min-width: 900px) {
+    .griffin-login-shell.gl-with-aside .gl-frame {
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+
+    .griffin-login-shell .gl-aside {
+        display: block;
+    }
+}
+
+@media (max-width: 640px) {
+    .griffin-login-shell .gl-frame {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .griffin-login-shell .gl-card {
+        padding: clamp(18px, 5vw, 26px);
+        border-radius: clamp(14px, 4vw, var(--gl-radius));
+    }
+
+    .griffin-login-shell .gl-title {
+        font-size: calc(var(--gl-title-size) * 0.86);
+    }
+
+    .griffin-login-shell .gl-field input,
+    .griffin-login-shell .gl-field select,
+    .griffin-login-shell .gl-field textarea {
+        font-size: 16px; /* no iOS zoom */
+    }
+
+    .griffin-login-shell .gl-socials.gl-count-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .griffin-login-shell *,
+    .griffin-login-shell *::before,
+    .griffin-login-shell *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* ---------- neutralise the legacy boxed-field shell (1.x base CSS) ---------- */
+.griffin-login-shell .gl-field {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    align-items: stretch;
+    cursor: auto;
+    box-shadow: none;
+}
+
+.griffin-login-shell .gl-field:focus-within {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.griffin-login-shell .gl-field-body { gap: 7px; }
+
+.griffin-login-shell .gl-label {
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.5;
+}
+
+.griffin-login-shell .gl-field input:not([type="checkbox"]) {
+    border: var(--gl-border-w) solid var(--gl-line);
+    background: var(--gl-input-bg);
+    color: var(--gl-input-text);
+}
+
+.griffin-login-shell .gl-ico {
+    color: var(--gl-muted);
+    position: absolute;
+}
+
+.griffin-login-shell .gl-ico svg,
+.griffin-login-shell .gl-eye svg {
+    width: 18px;
+    height: 18px;
+}
+
+.griffin-login-shell .gl-field-btn { padding: 0; border: 0; background: transparent; }
+/* mobile hardening: never let the card exceed the viewport */
+.griffin-login-shell {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.griffin-login-shell .gl-frame {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.griffin-login-shell .gl-card {
+    min-width: 0;
+    max-width: min(var(--gl-maxw), 100%);
+}
+
+@media (max-width: 480px) {
+    .griffin-login-shell .gl-frame { padding: 12px; }
+    .griffin-login-shell .gl-card { padding: 20px 16px; }
+    .griffin-login-shell .gl-tabs { gap: 2px; padding: 3px; }
+    .griffin-login-shell .gl-tab { padding: 9px 4px; font-size: 12.5px; }
+    .griffin-login-shell .gl-methods { width: 100%; }
+    .griffin-login-shell .gl-method { flex: 1; padding: 7px 8px; }
+}

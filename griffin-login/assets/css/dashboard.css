@@ -1,0 +1,1981 @@
+/**
+ * Griffin Login — داشبورد کاربر و مدیر
+ */
+
+:root {
+    --grd-primary: #6d5efc;
+    --grd-radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body.grd-body {
+    margin: 0;
+    font-family: Vazirmatn, "IRANSans", "Vazir", Tahoma, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ تم‌ها */
+.grd-theme-aurora {
+    --bg: #08080f;
+    --panel: #12121c;
+    --panel-2: #171724;
+    --line: #262635;
+    --text: #f3f3f8;
+    --muted: #8d8da5;
+    --chip: #1e1e2c;
+    --side: linear-gradient(185deg, #191033 0%, #0d0d17 58%, #09090f 100%);
+    --soft: rgba(109, 94, 252, 0.14);
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    --input: #0d0d16;
+}
+
+.grd-theme-midnight {
+    --bg: #070c15;
+    --panel: #0f1726;
+    --panel-2: #131f33;
+    --line: #1f2d47;
+    --text: #e9effc;
+    --muted: #92a3c3;
+    --chip: #17243a;
+    --side: linear-gradient(185deg, #0f2038 0%, #0a1220 60%, #060b14 100%);
+    --soft: rgba(72, 120, 255, 0.15);
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    --input: #0a101b;
+}
+
+.grd-theme-light {
+    --bg: #f4f6fb;
+    --panel: #ffffff;
+    --panel-2: #f7f9fd;
+    --line: #e4e9f2;
+    --text: #111a2e;
+    --muted: #6b7794;
+    --chip: #eef2f9;
+    --side: linear-gradient(185deg, #ffffff 0%, #f7f9fd 100%);
+    --soft: rgba(109, 94, 252, 0.1);
+    --shadow: 0 18px 40px rgba(18, 35, 80, 0.08);
+    --input: #fbfcfe;
+}
+
+.grd-theme-light .grd-side,
+.grd-theme-light .grd-brand strong,
+.grd-theme-light .grd-side-user strong {
+    color: #111a2e;
+}
+
+/* ------------------------------------------------------------------ چیدمان */
+.grd-app {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.grd-side {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--side);
+    border-inline-end: 1px solid var(--line);
+    padding: 22px 16px 16px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    z-index: 40;
+}
+
+.grd-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+}
+
+.grd-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(140deg, var(--grd-primary), #a855f7);
+    box-shadow: 0 10px 24px rgba(109, 94, 252, 0.35);
+    flex: 0 0 auto;
+}
+
+.grd-brand strong {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.grd-brand small {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.grd-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.grd-nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--muted);
+    opacity: 0.75;
+    padding: 14px 10px 6px;
+}
+
+.grd-nav-label:first-child {
+    padding-top: 4px;
+}
+
+.grd-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+    position: relative;
+}
+
+.grd-nav-item:hover {
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+}
+
+.grd-theme-light .grd-nav-item:hover {
+    background: #eef2f9;
+}
+
+.grd-nav-item.is-active {
+    background: var(--soft);
+    color: #fff;
+    font-weight: 700;
+}
+
+.grd-theme-light .grd-nav-item.is-active {
+    color: var(--grd-primary);
+}
+
+.grd-nav-item.is-active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 22%;
+    height: 56%;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--grd-primary);
+}
+
+.grd-nav-ico svg,
+.grd-stat-ico svg,
+.grd-tile svg,
+.grd-bn-item svg,
+.grd-wallet-art svg,
+.grd-burger svg,
+.grd-icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.grd-nav-ico {
+    display: grid;
+    place-items: center;
+    opacity: 0.9;
+}
+
+.grd-side-foot {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 10px;
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+}
+
+.grd-side-foot img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.grd-side-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.grd-side-user strong {
+    display: block;
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grd-side-user span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.grd-side-logout {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.grd-theme-light .grd-side-logout {
+    background: #eef2f9;
+}
+
+.grd-side-logout:hover {
+    color: #f43f5e;
+}
+
+.grd-side-logout svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ------------------------------------------------------------------ بالای صفحه */
+.grd-shell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.grd-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 26px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.grd-burger {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    place-items: center;
+}
+
+.grd-top-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.grd-top-title h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.grd-top-title p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.grd-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grd-wallet-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+}
+
+.grd-wallet-chip svg {
+    width: 16px;
+    height: 16px;
+    color: var(--grd-primary);
+}
+
+.grd-wallet-chip small {
+    font-size: 9.5px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.grd-top-avatar img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    display: block;
+}
+
+.grd-top-site {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+}
+
+.grd-top-site:hover {
+    color: var(--text);
+}
+
+/* ------------------------------------------------------------------ محتوا */
+.grd-content {
+    padding: 24px 26px 90px;
+    max-width: 1240px;
+    width: 100%;
+}
+
+.grd-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.grd-columns-73 {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+}
+
+/* کارت */
+.grd-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--grd-radius);
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.grd-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.grd-card-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.grd-card-head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.grd-card-head .grd-meta {
+    font-size: 10.5px;
+}
+
+.grd-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grd-card-body {
+    padding: 18px 20px;
+}
+
+.grd-card-body > p {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.grd-link {
+    font-size: 11.5px;
+    color: var(--grd-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.grd-link:hover {
+    text-decoration: underline;
+}
+
+.grd-chip {
+    font-size: 10.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+/* آمار */
+.grd-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.grd-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+a.grd-stat:hover {
+    transform: translateY(-2px);
+    border-color: var(--grd-primary);
+}
+
+.grd-stat-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--grd-primary);
+    flex: 0 0 auto;
+}
+
+.grd-stat-body {
+    min-width: 0;
+}
+
+.grd-stat-body span {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.grd-stat-body strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grd-stat-body small {
+    display: block;
+    font-size: 9.5px;
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+/* کاشی‌های دسترسی سریع */
+.grd-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.grd-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px;
+    border-radius: 13px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 11px;
+    text-align: center;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.grd-tile svg {
+    color: var(--grd-primary);
+}
+
+.grd-tile:hover {
+    border-color: var(--grd-primary);
+    transform: translateY(-2px);
+}
+
+/* بنر */
+.grd-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 24px 26px;
+    border-radius: var(--grd-radius);
+    background: linear-gradient(120deg, rgba(109, 94, 252, 0.22), rgba(168, 85, 247, 0.12));
+    border: 1px solid var(--line);
+    margin-bottom: 18px;
+}
+
+.grd-kicker {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: var(--grd-primary);
+    font-weight: 700;
+}
+
+.grd-banner h2 {
+    margin: 4px 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.grd-banner p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ جدول */
+.grd-table-wrap {
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.grd-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.grd-table th {
+    text-align: right;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 11px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.grd-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+.grd-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.grd-table tbody tr:hover td {
+    background: rgba(109, 94, 252, 0.05);
+}
+
+.grd-strong {
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+a.grd-strong:hover {
+    color: var(--grd-primary);
+}
+
+.grd-meta {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.grd-amount {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.grd-amount.plus {
+    color: #10b981;
+}
+
+.grd-amount.minus {
+    color: #f43f5e;
+}
+
+.grd-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 170px;
+}
+
+.grd-user-cell img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+}
+
+.grd-user-cell div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.grd-user-cell .grd-meta {
+    direction: ltr;
+    text-align: right;
+}
+
+/* نشان‌ها */
+.grd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.grd-badge.ok {
+    background: rgba(16, 185, 129, 0.14);
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.28);
+}
+
+.grd-badge.info {
+    background: rgba(59, 130, 246, 0.14);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.28);
+}
+
+.grd-badge.warn {
+    background: rgba(245, 158, 11, 0.14);
+    color: #f59e0b;
+    border-color: rgba(245, 158, 11, 0.28);
+}
+
+.grd-badge.danger {
+    background: rgba(244, 63, 94, 0.14);
+    color: #fb7185;
+    border-color: rgba(244, 63, 94, 0.28);
+}
+
+.grd-badge.muted {
+    background: var(--chip);
+    color: var(--muted);
+    border-color: var(--line);
+}
+
+.grd-theme-light .grd-badge.info {
+    color: #2563eb;
+}
+
+.grd-theme-light .grd-badge.warn {
+    color: #b45309;
+}
+
+.grd-theme-light .grd-badge.danger {
+    color: #be123c;
+}
+
+.grd-theme-light .grd-badge.ok {
+    color: #047857;
+}
+
+/* ------------------------------------------------------------------ دکمه و فرم */
+.grd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.grd-btn:hover {
+    border-color: var(--grd-primary);
+    color: var(--text);
+}
+
+.grd-btn.primary {
+    background: linear-gradient(135deg, var(--grd-primary), #a855f7);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(109, 94, 252, 0.3);
+}
+
+.grd-btn.primary:hover {
+    transform: translateY(-1px);
+}
+
+.grd-btn.ghost {
+    background: transparent;
+}
+
+.grd-btn.danger {
+    background: rgba(244, 63, 94, 0.1);
+    border-color: rgba(244, 63, 94, 0.3);
+    color: #fb7185;
+}
+
+.grd-theme-light .grd-btn.danger {
+    color: #be123c;
+}
+
+.grd-btn.sm {
+    padding: 6px 11px;
+    font-size: 11px;
+    border-radius: 9px;
+}
+
+.grd-btn.wide {
+    width: 100%;
+}
+
+.grd-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 0;
+}
+
+.grd-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.grd-field > span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.grd-field input,
+.grd-field select,
+.grd-field textarea,
+.grd-toolbar input,
+.grd-search input,
+.griffin-inline-form input,
+.griffin-inline-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--input);
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.grd-field select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: left 16px top 18px, left 11px top 18px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-left: 30px;
+}
+
+.grd-field input:focus,
+.grd-field select:focus,
+.grd-field textarea:focus,
+.grd-toolbar input:focus {
+    border-color: var(--grd-primary);
+    box-shadow: 0 0 0 3px rgba(109, 94, 252, 0.16);
+}
+
+.grd-field textarea {
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.9;
+}
+
+.grd-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.grd-hint {
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 0;
+}
+
+.grd-hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 16px 0;
+}
+
+.grd-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    padding: 6px 0;
+}
+
+.grd-switch input {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* دستگیره با flex جابه‌جا می‌شود تا در RTL، LTR و تم‌های مختلف از ریل بیرون نزند. */
+.grd-app .grd-switch span,
+.grd-embedded .grd-switch span,
+.grd-switch span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    width: 38px !important;
+    height: 21px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    border-radius: 999px !important;
+    background: var(--chip) !important;
+    border: 1px solid var(--line) !important;
+    overflow: hidden !important;
+    padding: 0 2px !important;
+    transition: background 0.16s ease, justify-content 0.16s ease;
+    flex: 0 0 38px !important;
+    margin: 0 !important;
+}
+
+.grd-app .grd-switch span::after,
+.grd-embedded .grd-switch span::after,
+.grd-switch span::after {
+    content: "" !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    display: block !important;
+    inset: auto !important;
+    transform: none !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 15px !important;
+    height: 15px !important;
+    max-width: 15px !important;
+    flex: 0 0 15px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    background: var(--muted) !important;
+}
+
+.grd-app .grd-switch input:checked + span,
+.grd-embedded .grd-switch input:checked + span,
+.grd-switch input:checked + span {
+    background: var(--grd-primary) !important;
+    border-color: var(--grd-primary) !important;
+    justify-content: flex-end !important;
+}
+
+.grd-app .grd-switch input:checked + span::after,
+.grd-embedded .grd-switch input:checked + span::after,
+.grd-switch input:checked + span::after {
+    background: #fff !important;
+    justify-content: flex-end !important;
+}
+
+.grd-danger {
+    padding: 14px;
+    border-radius: 13px;
+    border: 1px solid rgba(244, 63, 94, 0.28);
+    background: rgba(244, 63, 94, 0.07);
+}
+
+.grd-danger strong {
+    display: block;
+    font-size: 12px;
+    color: #fb7185;
+    margin-bottom: 4px;
+}
+
+.grd-danger p {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+/* ------------------------------------------------------------------ پیام‌ها */
+.grd-notice {
+    padding: 12px 16px;
+    border-radius: 13px;
+    font-size: 12px;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+}
+
+.grd-notice.is-ok {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+.grd-theme-light .grd-notice.is-ok {
+    color: #047857;
+}
+
+.grd-notice.is-error {
+    background: rgba(244, 63, 94, 0.1);
+    border-color: rgba(244, 63, 94, 0.3);
+    color: #fb7185;
+}
+
+.grd-theme-light .grd-notice.is-error {
+    color: #be123c;
+}
+
+.grd-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+.grd-empty-ico {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--grd-primary);
+    margin-bottom: 6px;
+}
+
+.grd-empty-ico svg {
+    width: 24px;
+    height: 24px;
+}
+
+.grd-empty h3 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.grd-empty p {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    max-width: 340px;
+    line-height: 1.9;
+}
+
+/* ------------------------------------------------------------------ کیف پول */
+.grd-wallet-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 26px;
+    border-radius: var(--grd-radius);
+    background: linear-gradient(120deg, var(--grd-primary), #7c3aed 55%, #a855f7);
+    color: #fff;
+    margin-bottom: 18px;
+    overflow: hidden;
+    position: relative;
+}
+
+.grd-wallet-hero span {
+    font-size: 11.5px;
+    opacity: 0.85;
+}
+
+.grd-wallet-hero strong {
+    display: block;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 2px 0 4px;
+}
+
+.grd-wallet-hero small {
+    font-size: 10.5px;
+    opacity: 0.8;
+}
+
+.grd-wallet-art {
+    opacity: 0.28;
+}
+
+.grd-wallet-art svg {
+    width: 78px;
+    height: 78px;
+}
+
+/* ------------------------------------------------------------------ پروفایل */
+.grd-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 16px;
+}
+
+.grd-profile img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+}
+
+.grd-profile strong {
+    display: block;
+    font-size: 13.5px;
+}
+
+.grd-profile span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.grd-kv {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.grd-kv li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 11.5px;
+}
+
+.grd-kv li:last-child {
+    border-bottom: 0;
+}
+
+.grd-kv span {
+    color: var(--muted);
+}
+
+.grd-kv strong {
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ تیکت */
+.grd-thread {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+.grd-bubble {
+    max-width: 82%;
+    padding: 12px 15px;
+    border-radius: 15px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+}
+
+.grd-bubble.me {
+    align-self: flex-start;
+    border-start-start-radius: 5px;
+}
+
+.grd-bubble.staff {
+    align-self: flex-end;
+    background: var(--soft);
+    border-color: rgba(109, 94, 252, 0.3);
+    border-start-end-radius: 5px;
+}
+
+.grd-bubble-meta {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.grd-bubble-body {
+    font-size: 12.5px;
+    line-height: 1.95;
+    word-break: break-word;
+}
+
+.grd-bubble-body p {
+    margin: 0 0 8px;
+}
+
+.grd-bubble-body p:last-child {
+    margin: 0;
+}
+
+.grd-reply {
+    padding: 0 20px 20px;
+}
+
+.grd-closed {
+    margin: 0;
+    padding: 0 20px 20px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+/* ------------------------------------------------------------------ محصول */
+.grd-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.grd-product {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--panel-2);
+}
+
+.grd-product-img img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+}
+
+.grd-product-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.grd-product-body .grd-strong {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.grd-price {
+    font-size: 11.5px;
+    color: var(--grd-primary);
+    font-weight: 700;
+}
+
+.grd-product form {
+    position: absolute;
+    top: 8px;
+    inset-inline-start: 8px;
+    margin: 0;
+}
+
+.grd-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(10, 12, 20, 0.6);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ طرح‌ها */
+.grd-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.grd-plan {
+    position: relative;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--grd-radius);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grd-plan.is-active {
+    border-color: var(--grd-primary);
+    box-shadow: 0 0 0 1px var(--grd-primary), 0 18px 40px rgba(109, 94, 252, 0.18);
+}
+
+.grd-plan-badge {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--grd-primary);
+}
+
+.grd-plan h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.grd-plan-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--grd-primary);
+}
+
+.grd-plan-price small {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.grd-plan ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.grd-plan li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.grd-plan li svg {
+    width: 14px;
+    height: 14px;
+    color: #10b981;
+    flex: 0 0 auto;
+}
+
+/* ------------------------------------------------------------------ ابزارها */
+.grd-filters {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.grd-filter {
+    font-size: 10.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.grd-filter.is-active {
+    background: var(--grd-primary);
+    border-color: var(--grd-primary);
+    color: #fff;
+}
+
+.grd-search,
+.grd-toolbar form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+}
+
+.grd-search input,
+.grd-toolbar input {
+    min-width: 220px;
+}
+
+.grd-toolbar {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.grd-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.grd-row-actions form {
+    margin: 0;
+}
+
+.grd-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1px dashed var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+    font: inherit;
+}
+
+.grd-code code {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.grd-code span {
+    font-size: 9.5px;
+    color: var(--grd-primary);
+}
+
+.grd-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 0 4px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.grd-roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+}
+
+.grd-role {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--panel-2);
+}
+
+.grd-role > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.grd-role strong {
+    font-size: 12.5px;
+}
+
+.grd-role code {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.grd-role .grd-chip {
+    align-self: flex-start;
+}
+
+/* ------------------------------------------------------------------ منوی موبایل */
+.grd-burger {
+    display: none;
+}
+
+.grd-scrim {
+    display: none;
+}
+
+.grd-bottomnav {
+    display: none;
+}
+
+@media (max-width: 1080px) {
+    .grd-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .grd-app {
+        grid-template-columns: 1fr;
+    }
+
+    .grd-side {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 272px;
+        transform: translateX(100%);
+        transition: transform 0.22s ease;
+        height: 100vh;
+        box-shadow: -20px 0 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .grd-side.is-open {
+        transform: none;
+    }
+
+    .grd-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 6, 12, 0.6);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 39;
+    }
+
+    .grd-scrim.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .grd-burger {
+        display: grid;
+    }
+
+    .grd-content {
+        padding: 16px 14px 92px;
+    }
+
+    .grd-top {
+        padding: 12px 14px;
+    }
+
+    .grd-top-title h1 {
+        font-size: 15px;
+    }
+
+    .grd-top-site {
+        display: none;
+    }
+
+    .grd-bottomnav {
+        display: flex;
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 45;
+        background: color-mix(in srgb, var(--panel) 94%, transparent);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .grd-bn-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 9.5px;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 4px 0;
+        border-radius: 9px;
+    }
+
+    .grd-bn-item.is-active {
+        color: var(--grd-primary);
+    }
+}
+
+@media (max-width: 720px) {
+    .grd-columns,
+    .grd-columns-73 {
+        grid-template-columns: 1fr;
+    }
+
+    .grd-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .grd-stat {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .grd-stat-ico {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .grd-stat-body strong {
+        font-size: 13.5px;
+    }
+
+    .grd-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .grd-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grd-bubble {
+        max-width: 92%;
+    }
+
+    .grd-wallet-hero strong {
+        font-size: 22px;
+    }
+
+    .grd-wallet-art {
+        display: none;
+    }
+
+    .grd-card-head {
+        padding: 13px 14px;
+    }
+
+    .grd-card-body {
+        padding: 14px;
+    }
+
+    .grd-thread,
+    .grd-reply {
+        padding-inline: 14px;
+    }
+
+    .grd-search input {
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 400px) {
+    .grd-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================================================
+ * ۱.۳.۳ — کشوی موبایل، حالت داخل قالب سایت و اصلاح ریسپانسیو
+ * ================================================================== */
+
+.grd-side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.grd-side-close {
+    display: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.grd-scrim[hidden] {
+    display: none !important;
+}
+
+body.grd-drawer-open {
+    overflow: hidden;
+}
+
+@media (max-width: 960px) {
+    .grd-side-close {
+        display: grid;
+    }
+
+    .grd-side {
+        padding-bottom: calc(18px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .grd-top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--panel) 92%, transparent);
+    }
+
+    .grd-top-title p {
+        display: none;
+    }
+
+    .grd-wallet-chip small {
+        display: none;
+    }
+}
+
+/* موبایل کوچک: کارت‌ها تک‌ستونه، جدول‌ها اسکرول افقی */
+@media (max-width: 720px) {
+    .grd-columns,
+    .grd-grid-2,
+    .grd-grid-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grd-table-wrap,
+    .grd-card table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    .grd-card-head {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .grd-card {
+        border-radius: 14px;
+    }
+
+    .grd-content {
+        padding: 12px 12px 96px;
+    }
+
+    .grd-field input,
+    .grd-field select,
+    .grd-field textarea {
+        font-size: 16px; /* جلوگیری از زوم خودکار iOS */
+        min-height: 44px;
+    }
+
+    .grd-btn {
+        min-height: 44px;
+    }
+
+    .grd-stat strong {
+        font-size: 20px;
+    }
+}
+
+/* ---------- حالت داخل قالب سایت ---------- */
+
+.grd-embedwrap {
+    margin: 0 auto;
+    padding: 18px 0 40px;
+}
+
+.grd-embedwrap .grd-app {
+    min-height: 60vh;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.grd-embedded .grd-side {
+    position: relative;
+}
+
+@media (max-width: 960px) {
+    .grd-embedwrap {
+        padding: 10px 0 30px;
+    }
+
+    .grd-embedwrap .grd-app {
+        border-radius: 12px;
+        border-inline: 0;
+    }
+}
+/* اصلاح کشوی موبایل: لنگر از سمت شروع و اسلاید به بیرون، مستقل از جهت صفحه */
+@media (max-width: 960px) {
+    .grd-side {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+        width: 272px;
+        height: 100vh;
+        --grd-slide: -100%;
+        transform: translateX(var(--grd-slide));
+        transition: transform 0.22s ease;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+        z-index: 50;
+    }
+
+    html[dir="rtl"] .grd-side,
+    body.rtl .grd-side {
+        --grd-slide: 100%;
+    }
+
+    .grd-side.is-open {
+        transform: translateX(0);
+    }
+
+    .grd-scrim {
+        z-index: 45;
+    }
+
+    /* نشانه اسکرول افقی جدول */
+    .grd-table-wrap {
+        position: relative;
+        background:
+            linear-gradient(to left, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0)) right / 22px 100% no-repeat;
+    }
+}
+/* داخل قالب سایت: داشبورد نباید ارتفاع کل پنجره را بگیرد */
+.grd-embedded .grd-app {
+    min-height: 0;
+}
+
+.grd-embedded .grd-side {
+    position: relative;
+    height: auto;
+    max-height: calc(100vh - 90px);
+    top: 0;
+}
+
+.grd-embedded .grd-content {
+    min-height: 480px;
+}
+
+/* ==================================================================
+   Griffin 1.3.4 — مقاوم‌سازی داشبورد در برابر CSS قالب‌ها (حالت داخل قالب)
+   ================================================================== */
+.grd-app,
+.grd-app * {
+    box-sizing: border-box;
+}
+
+/* آیکون‌ها هرگز اجازهٔ بزرگ‌شدن توسط تم را ندارند */
+.grd-app svg {
+    flex: 0 0 auto;
+    max-width: 24px;
+    max-height: 24px;
+}
+
+.grd-app .grd-nav-ico svg,
+.grd-app .grd-stat-ico svg,
+.grd-app .grd-tile svg,
+.grd-app .grd-bn-item svg,
+.grd-app .grd-burger svg,
+.grd-app .grd-icon-btn svg,
+.grd-app .grd-empty-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.grd-app .grd-wallet-art svg {
+    width: 46px !important;
+    height: 46px !important;
+}
+
+.grd-app .grd-empty-ico svg {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+.grd-app .grd-plan li svg,
+.grd-app .grd-wallet-chip svg,
+.grd-app .grd-side-logout svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* تصاویر داخل داشبورد هم کنترل می‌شوند */
+.grd-app img {
+    max-width: 100%;
+    height: auto;
+}
+
+.grd-app .grd-side-foot img {
+    width: 34px !important;
+    height: 34px !important;
+}
+
+/* جدول‌ها در موبایل اسکرول افقی داشته باشند، نه به‌هم‌ریختگی */
+.grd-app .grd-table-wrap,
+.grd-app table {
+    max-width: 100%;
+}
+
+.grd-app .grd-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* داخل قالب سایت: هویت بصری مستقل، مستقل از ارتفاع پنجره */
+.grd-embedded .grd-app {
+    min-height: 0 !important;
+    background: var(--bg, #0b1020);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.grd-embedded .grd-side {
+    position: relative !important;
+    height: auto !important;
+    min-height: 100%;
+    top: 0 !important;
+}
+
+.grd-embedded .grd-content {
+    padding: 18px !important;
+}
+
+/* فرم‌های دکمه‌ای داخل جدول‌ها کنار هم */
+.grd-row-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* موبایل داشبورد: کشو توسط بلوک 960px بالا مدیریت می‌شود؛
+   نسخهٔ قبلی با translateX(105%) لنگرشده در سمت شروع، نوار باریکی
+   از کشو را روی صفحه باقی می‌گذاشت — حذف شد. */
+@media (max-width: 782px) {
+    .grd-app {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grd-app .grd-content {
+        padding: 14px 12px 30px !important;
+        min-width: 0;
+    }
+
+    .grd-app .grd-columns {
+        grid-template-columns: 1fr !important;
+    }
+
+    .grd-app table {
+        font-size: 12px !important;
+    }
+
+    .grd-app th,
+    .grd-app td {
+        padding: 8px 6px !important;
+        white-space: normal;
+    }
+}
+/* حالت داخل قالب سایت: ایکن‌ها و اجزای داشبورد نباید تحت تأثیر CSS قالب بزرگ یا کوچک شوند */
+.grd-embedded .grd-app svg,
+.grd-embedded .grd-ico,
+.grd-embedded .grd-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+}
+
+.grd-embedded .grd-side .grd-nav-item svg {
+    width: 16px !important;
+    height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+}
+
+.grd-embedded .grd-app,
+.grd-embedded .grd-app * {
+    box-sizing: border-box;
+}
+
+.grd-embedded .grd-app img {
+    max-width: 100%;
+    height: auto;
+}
